@@ -80,6 +80,8 @@ section.block>.wrap>p.intro{color:var(--muted);max-width:44em;margin-bottom:16px
 .chip.todo{background:var(--warn-bg);color:var(--warn-ink)}
 .chip.na{background:var(--na-bg);color:var(--na-ink)}
 .chip.ok{background:var(--ws-soft);color:var(--ws)}
+.chip.web{background:var(--jun-soft);color:var(--jun)}
+.chip.add{background:#efe8f7;color:#5b3d8a}
 .chip.age-all{background:#e3f3e6;color:#1f6b3a}
 .chip.age-up{background:var(--warn-bg);color:var(--warn-ink)}
 .farmtag{display:inline-block;font-family:var(--display);font-weight:700;font-size:.9rem;padding:1px 10px;border-radius:6px;color:#fff;white-space:nowrap}
@@ -228,7 +230,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 <header class="top">
   <div class="wrap">
     <h1>三個農場比較</h1>
-    <p class="lead">幼兒園親子郊遊的候選場地：文山農場、準休閒農場、千郁休閒農場。內容整理自三個農場提供的 DM、入園須知與 LINE 回覆摘要。</p>
+    <p class="lead">幼兒園親子郊遊的候選場地：文山農場、準休閒農場、千郁休閒農場。內容整理自三個農場提供的 DM、入園須知與 LINE 回覆摘要；準休閒農場另外補上官網查到的資訊。</p>
     <div class="plan">
       <h3>這次活動的規劃</h3>
       <dl>
@@ -255,6 +257,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <span class="chip todo">須知有效期限到 2026.12.31</span>
           <span class="chip na">山坡地形、非無障礙空間</span>
           <span class="chip ok">免費停車場約 100 部</span>
+          <span class="chip ok">雨天改手作 DIY</span>
         </div>
         <a class="more" href="#wenshan">看文山農場完整資料</a>
       </article>
@@ -265,7 +268,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         <p class="price">活動 <b class="num">290～420</b> 元，用餐 <span class="num">80～160</span> 元</p>
         <div class="chips">
           <span class="chip ok">每項活動標示適合年齡</span>
-          <span class="chip na">停車、雨天、訂金：資料未載明</span>
+          <span class="chip ok">最少 25 人成團</span>
+          <span class="chip na">停車位數、雨備內容、訂金：資料未載明</span>
         </div>
         <a class="more" href="#jun">看準休閒農場完整資料</a>
       </article>
@@ -318,7 +322,9 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
     <h2>逐項比較</h2>
     <p class="intro">
       <span class="chip na">資料未載明</span> 表示農場提供的資料裡沒有寫到；
-      <span class="chip todo">待確認</span> 表示農場已回覆但細節還沒確定。
+      <span class="chip todo">待確認</span> 表示農場已回覆但細節還沒確定；
+      <span class="chip web">官網</span> 表示來自農場官網（2026 年 12 月 11 日查詢）；
+      <span class="chip add">補充</span> 表示整理者另外補充、不在農場檔案裡的資訊。
     </p>
 
     <div class="cmp">
@@ -337,6 +343,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
           <p>新北市五股區新五路二段 70 號</p>
+          <p class="small"><span class="chip web">官網</span> 在高速公路五股交流道旁。</p>
           <p class="small"><a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E4%BA%94%E8%82%A1%E5%8D%80%E6%96%B0%E4%BA%94%E8%B7%AF%E4%BA%8C%E6%AE%B570%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟</a></p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
@@ -517,7 +524,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <p>園區人車分道，車輛要開進園區每部汽車收 100 元、機車 50 元。</p>
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
-          <p><span class="chip na">資料未載明</span></p>
+          <p><span class="chip web">官網</span> 園區導覽圖標示三處停車場：北側入口旁的「準園停車場」、東側建築旁一處、西南側的機車停車場。</p>
+          <p>車位數量、是否收費 <span class="chip na">資料未載明</span></p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
           <p>免費停車場可停 <b>50 輛以上</b>，周邊白線可停，整體至少 100 多輛。</p>
@@ -542,12 +550,14 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
       <div class="cmp-row">
         <h3>雨天</h3>
         <div class="cell ws"><span class="farmtag">文山農場</span>
-          <p>套裝行程遇雨怎麼安排 <span class="chip na">資料未載明</span></p>
+          <p><span class="chip add">補充</span> 戶外課程（採茶體驗或生態導覽）的雨備是等值手作 DIY：貓頭鷹吊飾或台灣藍鵲笛。</p>
           <p>DM 註明天候不佳或不可抗力時，園區保有取消或變更活動的權利。</p>
           <p class="small muted">室內教室與雨棚是另外收費的場地：農民教室 4,000～5,000 元／時段、大雨棚 6,000 元、小雨棚 4,000 元。</p>
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
-          <p>雨天安排 <span class="chip na">資料未載明</span></p>
+          <p><span class="chip web">官網</span> 沒有雨天規定的說明。校外教學流程範例表在草原遊戲、生態探索下各留一格「雨備」，內容空白。</p>
+          <p><span class="chip web">官網</span> 可 300～400 人同時於冷氣房內用餐。</p>
+          <p>雨天時戶外項目改成什麼 <span class="chip na">資料未載明</span></p>
           <p class="small muted">16 項活動裡，室內主題導覽 4 項在教室和溫室館內進行。</p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
@@ -563,7 +573,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <p>預約登記後一週內繳交訂金，逾期農場有權取消預約。訂金金額 <span class="chip na">資料未載明</span></p>
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
-          <p><span class="chip na">資料未載明</span></p>
+          <p><span class="chip web">官網</span> 團體活動採預約制，最少 25 人成團，適合 25～400 人。</p>
+          <p>訂金 <span class="chip na">資料未載明</span></p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
           <p>DM 標示 30 人以上成團。</p>
@@ -595,7 +606,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <p>分組方式、單日可接待人數 <span class="chip na">資料未載明</span></p>
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
-          <p><span class="chip na">資料未載明</span></p>
+          <p><span class="chip web">官網</span> 每 30～40 人分為一組，由導覽老師帶領。</p>
+          <p><span class="chip web">官網</span> 假日最多 300 人，平日最多 400 人；園區可容納 1000 人以內進行活動。</p>
           <p class="small muted">活動內容可依年齡與人數調整，歡迎提前討論。</p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
@@ -610,7 +622,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <p>場地清潔費含公共意外責任險，入園遊客由農場投保公共意外險。</p>
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
-          <p><span class="chip na">資料未載明</span></p>
+          <p><span class="chip web">官網</span> 泰安產物保險公共意外險，最高賠償一億二千六百萬元。</p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
           <p>DM 寫場所已投保公共意外責任險、食品業者投保產品責任保險。</p>
@@ -653,6 +665,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         </div>
         <div class="cell jun"><span class="farmtag">準休閒農場</span>
           <p>DM 沒有標示日期或有效期限。</p>
+          <p><span class="chip web">官網</span> 2026 年 12 月 11 日查詢。流程範例圖檔日期是 2023-10-26，團體行程頁沒有標日期。</p>
         </div>
         <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
           <p>摘要是針對 2027 年活動的農場回覆。DM 沒有標示有效期限。</p>
@@ -790,6 +803,12 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
       </div>
 
       <div class="panel">
+        <h3>雨天備案 <span class="chip add">補充</span></h3>
+        <p>戶外課程（採茶體驗或生態導覽）遇雨時，改為等值手作 DIY：貓頭鷹吊飾或台灣藍鵲笛。</p>
+        <p class="small muted">這項不在農場的入園須知和 DM 裡，是整理者另外補充的資訊。價目表上這兩項 DIY 和採茶體驗、生態導覽的單項價格都是 100 元。</p>
+      </div>
+
+      <div class="panel">
         <h3>預約與訂金</h3>
         <ul>
           <li>預約登記後一週內繳交訂金，逾期未繳，農場有權取消預約。</li>
@@ -841,6 +860,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
       <div><dt>地址</dt><dd>新北市五股區新五路二段 70 號</dd></div>
       <div><dt>電話</dt><dd><a href="tel:+886222922466">02-2292-2466</a> 分機 19</dd></div>
       <div><dt>網站</dt><dd><a href="http://www.wugu-farm.com.tw" target="_blank" rel="noopener">www.wugu-farm.com.tw</a></dd></div>
+      <div><dt>LINE 客服</dt><dd>@125cwfmm <span class="chip web">官網</span></dd></div>
     </dl>
 
     <div class="panels">
@@ -933,8 +953,29 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
       </div>
 
       <div class="panel wide">
-        <h3>資料裡沒有寫到的項目</h3>
-        <p>停車、大眾運輸、雨天安排、成團人數、訂金與取消規定、保險、帶領人員與分組、能否自備餐、DM 有效期限。</p>
+        <h3>官網補充資訊 <span class="chip web">官網</span></h3>
+        <p class="small muted">以下不在農場提供的 DM 裡，是 2026 年 12 月 11 日在農場官網查到的內容。</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>項目</th><th>官網內容</th><th>出處</th></tr></thead>
+            <tbody>
+              <tr><td>停車</td><td>園區導覽圖標示三處停車場：北側園區入口旁的「準園停車場」、東側建築旁一處、西南側的「機車停車場」。沒有寫車位數量，也沒有寫是否收費。</td><td><a href="http://www.wugu-farm.com.tw/map.php" target="_blank" rel="noopener">園區導覽圖</a></td></tr>
+              <tr><td>位置</td><td>在高速公路五股交流道旁。</td><td><a href="http://www.wugu-farm.com.tw/about.php" target="_blank" rel="noopener">準園資訊</a></td></tr>
+              <tr><td>雨天</td><td>沒有雨天規定的說明頁。校外教學流程範例表在草原遊戲、生態探索這些戶外項目下各留一格「雨備」，內容空白。</td><td><a href="http://www.wugu-farm.com.tw/teacher_detail.php?id=6" target="_blank" rel="noopener">活動流程範例</a>（圖檔日期 2023-10-26）</td></tr>
+              <tr><td>室內容量</td><td>園區可容納 1000 人以內進行活動，可 300～400 人同時於冷氣房內用餐。</td><td><a href="http://www.wugu-farm.com.tw/teacher_detail.php?id=6" target="_blank" rel="noopener">活動流程範例</a></td></tr>
+              <tr><td>成團人數</td><td>最少 25 人成團，適合 25～400 人團體活動。</td><td rowspan="4"><a href="http://www.wugu-farm.com.tw/camp_detail.php?id=1" target="_blank" rel="noopener">團體行程方案</a>（頁面沒有標日期）</td></tr>
+              <tr><td>分組</td><td>每 30～40 人分為一組，由導覽老師帶領。</td></tr>
+              <tr><td>單日上限</td><td>假日最多 300 人，平日最多 400 人。</td></tr>
+              <tr><td>預約</td><td>團體活動採預約制。LINE 客服 @125cwfmm。</td></tr>
+              <tr><td>保險</td><td>泰安產物保險公共意外險，最高賠償一億二千六百萬元。</td><td><a href="http://www.wugu-farm.com.tw/about.php" target="_blank" rel="noopener">準園資訊</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel wide">
+        <h3>DM 和官網都沒有寫到的項目</h3>
+        <p>停車位數量與是否收費、大眾運輸、雨天時戶外項目的替代內容、訂金與取消規定、能否自備餐、DM 有效期限。</p>
       </div>
 
       <div class="panel wide">
@@ -1106,6 +1147,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         <ul>
           <li>《2026 文山農場入園須知、服務項目與收費標準》PDF（有效期限 2026.12.31）</li>
           <li>「團體套裝行程 全面 450 元／人」DM</li>
+          <li>雨天備案：整理者另外補充，不在上列檔案內</li>
         </ul>
       </div>
       <div>
@@ -1114,6 +1156,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li>團體活動費用 DM</li>
           <li>校外教學流程範例與活動介紹 DM</li>
           <li>室內主題導覽、戶外生態探索、DIY 手作項目、草原活動 DM 各一張</li>
+          <li>農場官網 www.wugu-farm.com.tw（2026 年 12 月 11 日查詢）：園區導覽圖、準園資訊、校外教學活動流程範例、團體行程方案</li>
         </ul>
       </div>
       <div>
@@ -1125,7 +1168,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         </ul>
       </div>
     </div>
-    <p class="small muted" style="margin-top:16px">本頁內容全部來自上列檔案，沒有加入網路上的其他資料。標示「資料未載明」的項目，是這些檔案裡沒有寫到的。整理日期：2026 年 12 月 11 日。</p>
+    <p class="small muted" style="margin-top:16px">本頁內容以農場提供的檔案為準。準休閒農場另外加入官網查到的資訊，文山農場的雨天備案是另外補充的，兩者都在頁面上標示來源。標示「資料未載明」的項目，是上列來源都沒有寫到的。整理日期：2026 年 12 月 11 日。</p>
   </div>
 </footer>
 
