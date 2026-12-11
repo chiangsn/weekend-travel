@@ -6,6 +6,8 @@
 <title>三個農場比較｜幼兒園親子郊遊</title>
 <meta name="description" content="文山農場、準休閒農場、千郁休閒農場的費用、活動、停車、雨天備案比較，給幼兒園家長代表討論用。">
 <meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f3f6f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -34,7 +36,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,56px) + 10px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
 img{max-width:100%;display:block}
 a{color:var(--accent)}
@@ -121,7 +123,7 @@ section.block>.wrap>p.intro{color:var(--muted);max-width:44em;margin-bottom:16px
 /* 對照表 */
 .cmp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .cmp-head,.cmp-row{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr))}
-.cmp-head{position:sticky;top:50px;z-index:5;background:var(--surface);border-bottom:2px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+.cmp-head{position:sticky;top:var(--navh,54px);z-index:5;background:var(--surface);border-bottom:2px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
 .cmp-head>div{padding:10px 14px}
 .cmp-row{border-top:1px solid var(--line)}
 .cmp-row:first-of-type{border-top:0}
@@ -153,7 +155,10 @@ section.block>.wrap>p.intro{color:var(--muted);max-width:44em;margin-bottom:16px
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .panel.wide{grid-column:1/-1}
-.panel>h3{color:var(--c);margin-bottom:10px}
+details.panel>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary>h3{color:var(--c)}
+details.panel:not([open])>summary{margin-bottom:0}
 .panel h4{margin:14px 0 6px}
 .panel h4:first-of-type{margin-top:0}
 .panel p+p,.panel p+ul,.panel ul+p{margin-top:.5em}
@@ -181,9 +186,9 @@ tr:last-child td{border-bottom:0}
 .pricelist li:last-child{border-bottom:0}
 .pricelist .p{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pricelist .d{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
-details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:10px}
-details>summary{cursor:pointer;font-weight:700;padding:9px 0;color:var(--c)}
-details[open]{padding-bottom:10px}
+.panel details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:10px}
+.panel details>summary{cursor:pointer;font-weight:700;padding:9px 0;color:var(--c)}
+.panel details[open]{padding-bottom:10px}
 
 /* 照片 */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
@@ -210,6 +215,95 @@ footer{margin-top:40px;padding:26px 0 46px;border-top:1px solid var(--line);back
 footer h2{font-size:1.25rem;margin-bottom:10px}
 footer li{font-size:.92rem}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 28px}
+/* ===== 導覽列：目前所在區塊 ===== */
+.nav .wrap{position:relative}
+.nav a{display:inline-flex;align-items:center;min-height:38px;padding:0 13px}
+.nav a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.nav a.ws[aria-current="true"]{background:var(--ws);border-color:var(--ws)}
+.nav a.jun[aria-current="true"]{background:var(--jun);border-color:var(--jun)}
+.nav a.qy[aria-current="true"]{background:var(--qy);border-color:var(--qy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== 回到最上方 ===== */
+.totop{position:fixed;right:14px;bottom:18px;z-index:15;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.25rem/1 var(--body);box-shadow:0 2px 10px rgba(0,0,0,.16);cursor:pointer}
+.totop[hidden]{display:none}
+
+/* ===== 放大檢視 ===== */
+#lb button{min-height:44px;min-width:64px}
+#lb .lb-stage img{cursor:zoom-in}
+#lb .lb-stage.zoom{place-items:start}
+#lb .lb-stage.zoom img{max-width:none;max-height:none;height:auto;cursor:zoom-out}
+.gal-hint{margin-bottom:8px}
+.gal-hint .m{display:none}
+
+/* ===== 比較表：手機用的農場篩選與項目跳轉 ===== */
+.cmp-tools{display:none}
+@media (min-width:641px){
+  details.panel>summary{pointer-events:none}
+}
+@media (max-width:820px){
+  .cmp-tools{display:flex;gap:8px;align-items:center;position:sticky;top:var(--navh,56px);z-index:6;margin:0 -16px 12px;padding:8px 16px;background:rgba(243,246,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .seg{display:flex;flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+  .seg button{flex:1;appearance:none;border:0;border-left:1px solid var(--line);background:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);min-height:42px;padding:0 4px;cursor:pointer}
+  .seg button:first-child{border-left:0}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .seg button[data-show="ws"][aria-pressed="true"]{background:var(--ws)}
+  .seg button[data-show="jun"][aria-pressed="true"]{background:var(--jun)}
+  .seg button[data-show="qy"][aria-pressed="true"]{background:var(--qy)}
+  .jump select{font:inherit;font-size:16px;min-height:44px;width:7.6em;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 6px}
+  .cmp[data-show="ws"] .cell:not(.ws),
+  .cmp[data-show="jun"] .cell:not(.jun),
+  .cmp[data-show="qy"] .cell:not(.qy){display:none}
+  .cmp-row{scroll-margin-top:60px}
+  .cmp-row>.cell{font-size:1rem}
+  .cell a{display:inline-block;padding:5px 0}
+}
+
+/* ===== 手機版面 ===== */
+@media (max-width:640px){
+  body{line-height:1.75}
+  header.top{padding:22px 0 4px}
+  section.block{padding:26px 0 4px}
+  .nav .wrap{padding-right:30px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+  .nav a{min-height:40px}
+  .plan dl{grid-template-columns:1fr;gap:8px}
+  .card{padding:14px 16px 16px}
+  .bars{padding:6px 14px 12px}
+  .farm .banner{padding:16px}
+  .contact{grid-template-columns:1fr;padding:12px 14px;gap:8px}
+  .contact a{display:inline-block;padding:3px 0}
+  .panel{padding:12px 14px}
+  details.panel>summary{cursor:pointer;min-height:36px;margin-bottom:8px}
+  details.panel>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(45deg);margin:0 6px 5px 0}
+  details.panel[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+  .panel details>summary{padding:12px 0}
+  .steps li{grid-template-columns:6.3em minmax(0,1fr);gap:8px}
+  .acts>li{padding:10px}
+  .acts .desc{font-size:.95rem}
+  .pricelist .d{font-size:.92rem}
+
+  /* 表格改成一列一張小卡 */
+  .tablewrap{overflow-x:visible;margin-top:10px}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack thead{display:none}
+  table.stack tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  table.stack tr:first-child{padding-top:0}
+  table.stack tr:last-child{border-bottom:0;padding-bottom:0}
+  table.stack td{border:0;padding:1px 0;text-align:left;white-space:normal;font-size:.97rem}
+  table.stack td:first-child{font-weight:700;font-size:1rem}
+  table.stack td:empty,table.stack td.dash{display:none}
+  table.stack td[data-label]::before{content:attr(data-label) "：";color:var(--muted);font-size:.84rem}
+
+  /* 照片改成左右滑動 */
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -14px;padding:0 14px 8px;scroll-padding-left:14px}
+  .gallery .shot{flex:0 0 46%;scroll-snap-align:start}
+  .gallery .shot.doc{flex-basis:40%}
+  .gal-hint .m{display:inline}
+
+  #lb .lb-bar{padding:6px 10px}
+  #lb .lb-stage{padding:0}
+  #lb .lb-foot{padding:6px 10px 10px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -327,7 +421,19 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
       <span class="chip add">補充</span> 表示整理者另外補充、不在農場檔案裡的資訊。
     </p>
 
-    <div class="cmp">
+    <div class="cmp-tools" id="cmp-tools">
+      <div class="seg" role="group" aria-label="選擇要看的農場">
+        <button type="button" data-show="all" aria-pressed="true">全部</button>
+        <button type="button" data-show="ws" aria-pressed="false">文山</button>
+        <button type="button" data-show="jun" aria-pressed="false">準</button>
+        <button type="button" data-show="qy" aria-pressed="false">千郁</button>
+      </div>
+      <label class="jump"><span class="sr">跳到比較項目</span>
+        <select id="cmp-jump"><option value="">跳到項目…</option></select>
+      </label>
+    </div>
+
+    <div class="cmp" data-show="all">
       <div class="cmp-head" aria-hidden="true">
         <div></div>
         <div><span class="farmtag ws">文山農場</span></div>
@@ -693,8 +799,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
     </dl>
 
     <div class="panels">
-      <div class="panel wide">
-        <h3>團體套裝行程　450 元／人</h3>
+      <details class="panel wide" open>
+        <summary><h3>團體套裝行程　450 元／人</h3></summary>
         <p>包含入園費，餐點另計。DM 註明價格含入場清潔費、公共意外責任險、體驗活動材料費、導覽人員。</p>
         <h4>A 組合</h4>
         <ol class="flow"><li>採茶體驗</li><li>製茶解說</li><li class="meal">午休用餐</li><li>泡茶講座</li><li>生態導覽</li><li>自由活動</li></ol>
@@ -715,10 +821,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         </div>
         <h4>綠茶製作　800 元／人（季節限定 6 月～9 月）</h4>
         <ol class="flow"><li>採茶體驗（或提供茶菁）</li><li>實際炒茶、揉茶、烘乾</li><li class="meal">午休用餐</li><li>製茶解說與領取自製茶葉成品</li></ol>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>搭配餐點</h3>
+      <details class="panel" open>
+        <summary><h3>搭配餐點</h3></summary>
         <ul class="pricelist">
           <li><span>台式便當或麵包餐盒</span><span class="p">120 元／個</span></li>
           <li><span>烤肉派對</span><span class="p">見烤肉菜單</span></li>
@@ -726,25 +832,25 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><span>自備餐（餐食清潔費）</span><span class="p">40 元／人</span></li>
         </ul>
         <p class="small muted" style="margin-top:8px">烤肉菜單與餐廳菜單在農場官網，資料夾裡沒有。</p>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>入園費（不選套裝時）</h3>
+      <details class="panel" open data-fold>
+        <summary><h3>入園費（不選套裝時）</h3></summary>
         <div class="tablewrap">
-          <table>
+          <table class="stack">
             <thead><tr><th>對象</th><th class="r">一般</th><th class="r">團體 20 人以上</th></tr></thead>
             <tbody>
               <tr><td>成人</td><td class="r">200 元</td><td class="r">150 元</td></tr>
               <tr><td>幼童／敬老（13 歲以下、65 歲以上）</td><td class="r">125 元</td><td class="r">100 元</td></tr>
-              <tr><td>3 歲以下、80 歲以上</td><td class="r" colspan="2">免費入園</td></tr>
+              <tr><td>3 歲以下、80 歲以上</td><td class="r" colspan="2" data-label="費用">免費入園</td></tr>
             </tbody>
           </table>
         </div>
         <p class="small muted" style="margin-top:8px">入園費即場地清潔費，含公共意外責任險。自備餐飲者每人加收場地及垃圾清運費 40 元；飲食類攤販（餐車）每攤加收 500 元。清運費不折扣。</p>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>單項體驗活動</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>單項體驗活動</h3></summary>
         <p class="small muted">含體驗材料費，20 人以上團體預約制。</p>
         <details open>
           <summary>茶文化體驗（7 項）</summary>
@@ -776,40 +882,40 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
             <li><span>拉泡泡</span><span class="p">30 元</span><span class="d">體驗千變萬化的泡泡世界。</span></li>
           </ul>
         </details>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>場地與器材租用</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>場地與器材租用</h3></summary>
         <p class="small muted">每時段費用。上午時段 09:00～13:00，下午時段 13:00～17:00。</p>
         <div class="tablewrap">
-          <table>
+          <table class="stack">
             <thead><tr><th>場地</th><th>可容納人數（約）</th><th class="r">費用</th><th>備註</th></tr></thead>
             <tbody>
-              <tr><td>107／108 農民教室</td><td>40～50 人</td><td class="r">4,000 元</td><td rowspan="3">提供投影機、投影布幕、麥克風（筆記型電腦須自備）</td></tr>
-              <tr><td>201 農民教室</td><td>60～70 人</td><td class="r">5,000 元</td></tr>
-              <tr><td>203 農民教室</td><td>80～100 人</td><td class="r">5,000 元</td></tr>
+              <tr><td>107／108 農民教室</td><td>40～50 人</td><td class="r">4,000 元</td><td>提供投影機、投影布幕、麥克風（筆記型電腦須自備）</td></tr>
+              <tr><td>201 農民教室</td><td>60～70 人</td><td class="r">5,000 元</td><td>提供投影機、投影布幕、麥克風（筆記型電腦須自備）</td></tr>
+              <tr><td>203 農民教室</td><td>80～100 人</td><td class="r">5,000 元</td><td>提供投影機、投影布幕、麥克風（筆記型電腦須自備）</td></tr>
               <tr><td>第一／二／三烹飪教室</td><td>200 人</td><td class="r">6,000 元</td><td>不包含烤爐使用</td></tr>
-              <tr><td>大雨棚空間</td><td>－</td><td class="r">6,000 元</td><td></td></tr>
-              <tr><td>小雨棚空間</td><td>－</td><td class="r">4,000 元</td><td></td></tr>
+              <tr><td>大雨棚空間</td><td class="dash">－</td><td class="r">6,000 元</td><td></td></tr>
+              <tr><td>小雨棚空間</td><td class="dash">－</td><td class="r">4,000 元</td><td></td></tr>
               <tr><td>烤肉爐位</td><td>最多 10 人</td><td class="r">800 元</td><td>含垃圾清運費（桌、椅、爐／乙組）</td></tr>
-              <tr><td>大營火場</td><td></td><td class="r">8,000 元／次</td><td rowspan="2">含營火材搭建、燃油、火把 1 支；自備營火材無扣抵費用</td></tr>
-              <tr><td>小營火場</td><td>－</td><td class="r">5,000 元／次</td></tr>
-              <tr><td>大草皮</td><td>－</td><td class="r">8,000 元</td><td></td></tr>
-              <tr><td>小草皮</td><td>－</td><td class="r">3,000 元</td><td></td></tr>
+              <tr><td>大營火場</td><td></td><td class="r">8,000 元／次</td><td>含營火材搭建、燃油、火把 1 支；自備營火材無扣抵費用</td></tr>
+              <tr><td>小營火場</td><td class="dash">－</td><td class="r">5,000 元／次</td><td>含營火材搭建、燃油、火把 1 支；自備營火材無扣抵費用</td></tr>
+              <tr><td>大草皮</td><td class="dash">－</td><td class="r">8,000 元</td><td></td></tr>
+              <tr><td>小草皮</td><td class="dash">－</td><td class="r">3,000 元</td><td></td></tr>
             </tbody>
           </table>
         </div>
         <p style="margin-top:10px"><b>額外器材：</b>移動式音響或固定式擴大機 1,000 元、投影機 1,500 元（視場地）、摺疊桌 120 元／個、折疊椅 50 元／張、大桶有機熱茶 650 元／桶。</p>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>雨天備案 <span class="chip add">補充</span></h3>
+      <details class="panel" open>
+        <summary><h3>雨天備案 <span class="chip add">補充</span></h3></summary>
         <p>戶外課程（採茶體驗或生態導覽）遇雨時，改為等值手作 DIY：貓頭鷹吊飾或台灣藍鵲笛。</p>
         <p class="small muted">這項不在農場的入園須知和 DM 裡，是整理者另外補充的資訊。價目表上這兩項 DIY 和採茶體驗、生態導覽的單項價格都是 100 元。</p>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>預約與訂金</h3>
+      <details class="panel" open>
+        <summary><h3>預約與訂金</h3></summary>
         <ul>
           <li>預約登記後一週內繳交訂金，逾期未繳，農場有權取消預約。</li>
           <li>各項活動繳交訂金後才完成預約手續。</li>
@@ -817,19 +923,19 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li>如需延期，最遲在活動前一週告知。</li>
           <li>訂金以 ATM 轉帳，匯款後聯繫農場告知轉出帳號末 5 碼。帳號見入園須知第 2 頁。</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>交通與停車</h3>
+      <details class="panel" open>
+        <summary><h3>交通與停車</h3></summary>
         <ul>
           <li>人、車分道管制，車輛一律停在大門管制站前停車場（免收費，約可停放轎車 100 部或遊覽車 20 部）。</li>
           <li>要入園的車輛，每部汽車收 100 元、機車 50 元。</li>
           <li>捷運新店站 → 新店客運烏來線（849 號，每 20 分鐘一班）→ 車程約 15 分鐘，伸仗板站下車往回走 50 公尺到農場入口。</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>園區規定</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>園區規定</h3></summary>
         <ul>
           <li>寵物友善，但非無障礙空間，且多屬山坡地形。行動不便者備有輪椅兩張，免費借用（押金 500 元）。</li>
           <li>全場室內、雨棚空間禁菸，抽菸請至遠離人群空曠處。</li>
@@ -839,12 +945,12 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li>非經農場同意，禁止使用自備之卡拉 OK 等音響設備。</li>
           <li>入園遊客由農場提供公共意外險之投保，其他未盡事宜以農場公告為準。</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>農場提供的資料</h3>
+      <details class="panel wide" open>
+        <summary><h3>農場提供的資料</h3></summary>
         <div class="gallery" data-gallery="wenshan"></div>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -864,17 +970,17 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
     </dl>
 
     <div class="panels">
-      <div class="panel">
-        <h3>團體活動費用</h3>
+      <details class="panel" open>
+        <summary><h3>團體活動費用</h3></summary>
         <ul class="pricelist">
           <li><span>2 項活動</span><span class="p">290 元／人</span></li>
           <li><span>3 項活動</span><span class="p">350 元／人</span></li>
           <li><span>4 項活動</span><span class="p">420 元／人</span></li>
         </ul>
         <div class="note">2 歲以下不收費。2 歲以上大人小孩收費都一樣。</div>
-      </div>
-      <div class="panel">
-        <h3>用餐</h3>
+      </details>
+      <details class="panel" open>
+        <summary><h3>用餐</h3></summary>
         <ul class="pricelist">
           <li><span>4 菜 1 湯（1 肉 3 菜）</span><span class="p">80 元／人</span></li>
           <li><span>5 菜 1 湯（1 肉 4 菜）</span><span class="p">100 元／人</span></li>
@@ -883,9 +989,9 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><span>7 菜 1 湯（2 肉 5 菜）</span><span class="p">150 元／人</span></li>
           <li><span>7 菜 1 湯（3 肉 4 菜）</span><span class="p">160 元／人</span></li>
         </ul>
-      </div>
-      <div class="panel">
-        <h3>活動流程範例</h3>
+      </details>
+      <details class="panel" open>
+        <summary><h3>活動流程範例</h3></summary>
         <p class="small muted">以四項活動為例，每項活動 40 分鐘。如需調整請洽業務人員。</p>
         <ol class="steps">
           <li><time>9:30</time><span>集合</span></li>
@@ -899,10 +1005,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><time>13:50–14:30</time><span><b>活動四</b></span></li>
           <li><time>14:30–15:00</time><span>自由活動時間，準備回家</span></li>
         </ol>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>室內主題導覽（4 選 1）</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>室內主題導覽（4 選 1）</h3></summary>
         <ul class="acts">
           <li><div class="name">花朵上的芭蕾舞者（蝴蝶） <span class="chip age-all">適合所有年齡</span></div>
             <div class="desc">20 分鐘看板解說，20 分鐘至蝴蝶館觀察蝴蝶生態（11 月～4 月為蝴蝶淡季）。認識蝴蝶的生長過程；觀察卵、幼蟲、蛹、成蟲的型態；幼蟲吃哪些食物；蝴蝶怎麼吸食花蜜；怎麼分辨蝴蝶和蛾；蝴蝶有哪些天敵等。</div></li>
@@ -913,10 +1019,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><div class="name">偽裝大師（竹節蟲） <span class="chip age-all">適合所有年齡</span></div>
             <div class="desc">20 分鐘教室看板解說，20 分鐘竹節蟲館體驗區參觀。竹節蟲的一生（不完全變態）；竹節蟲判別（雌尖尾、雄鈍尾）；竹節蟲結構；竹節蟲上手，接觸體驗。</div></li>
         </ul>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>戶外生態探索（3 選 1）</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>戶外生態探索（3 選 1）</h3></summary>
         <ul class="acts">
           <li><div class="name">濕地探險 <span class="chip age-up">較適合三年級以上</span></div>
             <div class="desc">什麼地方可以稱為濕地；濕地裡有哪些植物（挺水、沉水、浮水植物）；認識常見的水生植物；水生植物對環境的貢獻；濕地裡有哪些動物；認識食物鏈；觀察水生植物型態；保護濕地。</div></li>
@@ -925,10 +1031,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><div class="name">好鼻師（香草植物） <span class="chip age-up">較適合小學以上</span></div>
             <div class="desc">哪些植物會散發芬芳的香味；比較不同香草的味道和感覺；香草植物的葉子怎麼散發出香味；了解園區的香花（依季節而定）。在香草植物館進行。</div></li>
         </ul>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>DIY 手作項目（5 選 1）</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>DIY 手作項目（5 選 1）</h3></summary>
         <p class="small muted">DM 標示適合所有年齡。部分活動使用顏料，建議穿著不怕髒的衣物參加。</p>
         <ul class="acts">
           <li><div class="name">彩繪甲蟲撲滿 <span class="chip age-all">適合所有年齡</span></div><div class="desc">使用珠光顏料，沾到衣服會洗不掉。</div></li>
@@ -937,10 +1043,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><div class="name">香草盆栽 <span class="chip age-all">適合所有年齡</span></div><div class="desc">植物移植，3 吋移植 5 吋盆。二年級以下，大人至少佔全體人數四分之一。</div></li>
           <li><div class="name">環保拓印袋 <span class="chip age-all">適合所有年齡</span></div><div class="desc">使用繪布顏料，沾到衣服洗不掉。一年級以下，大人至少佔全體人數四分之一。</div></li>
         </ul>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>草原活動（4 選 1）</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>草原活動（4 選 1）</h3></summary>
         <ul class="acts">
           <li><div class="name">泡泡王國 <span class="chip age-all">適合所有年齡</span></div><div class="desc">不容易破的特製泡泡水、特製大型泡泡棒與小泡泡棒。親子同樂，DM 寫是最受歡迎的活動。</div></li>
           <li><div class="name">氣球傘 <span class="chip age-all">適合二年級以下</span></div><div class="desc">團隊合作遊戲，培養默契與協調力。孩童 20 人以上；低於 20 人要有大人上場。</div></li>
@@ -950,38 +1056,38 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
         <div class="note">
           <b>貼心提醒：</b>請穿著輕便服裝與運動鞋；建議攜帶更換衣物、毛巾與防曬用品；活動內容可依年齡與人數調整，歡迎提前討論。
         </div>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>官網補充資訊 <span class="chip web">官網</span></h3>
+      <details class="panel wide" open>
+        <summary><h3>官網補充資訊 <span class="chip web">官網</span></h3></summary>
         <p class="small muted">以下不在農場提供的 DM 裡，是 2026 年 12 月 11 日在農場官網查到的內容。</p>
         <div class="tablewrap">
-          <table>
+          <table class="stack">
             <thead><tr><th>項目</th><th>官網內容</th><th>出處</th></tr></thead>
             <tbody>
               <tr><td>停車</td><td>園區導覽圖標示三處停車場：北側園區入口旁的「準園停車場」、東側建築旁一處、西南側的「機車停車場」。沒有寫車位數量，也沒有寫是否收費。</td><td><a href="http://www.wugu-farm.com.tw/map.php" target="_blank" rel="noopener">園區導覽圖</a></td></tr>
               <tr><td>位置</td><td>在高速公路五股交流道旁。</td><td><a href="http://www.wugu-farm.com.tw/about.php" target="_blank" rel="noopener">準園資訊</a></td></tr>
               <tr><td>雨天</td><td>沒有雨天規定的說明頁。校外教學流程範例表在草原遊戲、生態探索這些戶外項目下各留一格「雨備」，內容空白。</td><td><a href="http://www.wugu-farm.com.tw/teacher_detail.php?id=6" target="_blank" rel="noopener">活動流程範例</a>（圖檔日期 2023-10-26）</td></tr>
               <tr><td>室內容量</td><td>園區可容納 1000 人以內進行活動，可 300～400 人同時於冷氣房內用餐。</td><td><a href="http://www.wugu-farm.com.tw/teacher_detail.php?id=6" target="_blank" rel="noopener">活動流程範例</a></td></tr>
-              <tr><td>成團人數</td><td>最少 25 人成團，適合 25～400 人團體活動。</td><td rowspan="4"><a href="http://www.wugu-farm.com.tw/camp_detail.php?id=1" target="_blank" rel="noopener">團體行程方案</a>（頁面沒有標日期）</td></tr>
-              <tr><td>分組</td><td>每 30～40 人分為一組，由導覽老師帶領。</td></tr>
-              <tr><td>單日上限</td><td>假日最多 300 人，平日最多 400 人。</td></tr>
-              <tr><td>預約</td><td>團體活動採預約制。LINE 客服 @125cwfmm。</td></tr>
+              <tr><td>成團人數</td><td>最少 25 人成團，適合 25～400 人團體活動。</td><td><a href="http://www.wugu-farm.com.tw/camp_detail.php?id=1" target="_blank" rel="noopener">團體行程方案</a>（頁面沒有標日期）</td></tr>
+              <tr><td>分組</td><td>每 30～40 人分為一組，由導覽老師帶領。</td><td><a href="http://www.wugu-farm.com.tw/camp_detail.php?id=1" target="_blank" rel="noopener">團體行程方案</a>（頁面沒有標日期）</td></tr>
+              <tr><td>單日上限</td><td>假日最多 300 人，平日最多 400 人。</td><td><a href="http://www.wugu-farm.com.tw/camp_detail.php?id=1" target="_blank" rel="noopener">團體行程方案</a>（頁面沒有標日期）</td></tr>
+              <tr><td>預約</td><td>團體活動採預約制。LINE 客服 @125cwfmm。</td><td><a href="http://www.wugu-farm.com.tw/camp_detail.php?id=1" target="_blank" rel="noopener">團體行程方案</a>（頁面沒有標日期）</td></tr>
               <tr><td>保險</td><td>泰安產物保險公共意外險，最高賠償一億二千六百萬元。</td><td><a href="http://www.wugu-farm.com.tw/about.php" target="_blank" rel="noopener">準園資訊</a></td></tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>DM 和官網都沒有寫到的項目</h3>
+      <details class="panel wide" open>
+        <summary><h3>DM 和官網都沒有寫到的項目</h3></summary>
         <p>停車位數量與是否收費、大眾運輸、雨天時戶外項目的替代內容、訂金與取消規定、能否自備餐、DM 有效期限。</p>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>農場提供的資料</h3>
+      <details class="panel wide" open>
+        <summary><h3>農場提供的資料</h3></summary>
         <div class="gallery" data-gallery="jun"></div>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -1001,10 +1107,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
     </dl>
 
     <div class="panels">
-      <div class="panel wide">
-        <h3>方案與費用（農場回覆摘要）</h3>
+      <details class="panel wide" open>
+        <summary><h3>方案與費用（農場回覆摘要）</h3></summary>
         <div class="tablewrap">
-          <table>
+          <table class="stack">
             <thead><tr><th>方案</th><th>內容／費用</th><th class="r">150 人估算</th></tr></thead>
             <tbody>
               <tr><td><b>方案 A</b>｜幼兒園親子遊程</td><td>890 元／人；含米食文化、DIY、戶外體驗及午餐等（DM 標示 30 人以上成團）</td><td class="r">約 133,500 元</td></tr>
@@ -1015,10 +1121,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           </table>
         </div>
         <div class="note">方案 B 大人、孩童同價。以上為 150 人估算，實際費用依最終人數及正式報價為準；DM 註明報價未包含車資、保險及稅金，各方案適用情形待確認。</div>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>方案 B 一日遊流程</h3>
+      <details class="panel" open>
+        <summary><h3>方案 B 一日遊流程</h3></summary>
         <ol class="steps">
           <li><time>10:00–10:40</time><span>集合、相見歡</span></li>
           <li><time>10:40–11:20</time><span>DIY 五選一</span></li>
@@ -1027,10 +1133,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><time>13:40–14:00</time><span>丟沙包、彩繪拍照、親近兔子及土雞</span></li>
           <li><time>14:00–14:30</time><span>彩色遊龍道、團體合照、賦歸</span></li>
         </ol>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>方案 A 流程（890 元 DM）</h3>
+      <details class="panel" open>
+        <summary><h3>方案 A 流程（890 元 DM）</h3></summary>
         <ol class="steps">
           <li><time>09:30–09:50</time><span>千郁相見歡（集合報到）</span></li>
           <li><time>09:50–10:30</time><span>米食文化體驗：搗麻糬，或可換成磨擂茶</span></li>
@@ -1040,10 +1146,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><time>13:20–14:00</time><span>丟沙包遊戲（或彩色遊龍逍遙趣）、彩繪圍牆拍照、親近小兔子和土雞</span></li>
           <li><time>14:00～</time><span>團體大合照，平安賦歸</span></li>
         </ol>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>DIY 選項</h3>
+      <details class="panel" open>
+        <summary><h3>DIY 選項</h3></summary>
         <ul>
           <li><b>A　香草園藝家：</b>認識香草、多肉植物及製作香草盆栽</li>
           <li><b>B　多肉園藝家：</b>認識香草、多肉植物及製作多肉盆栽</li>
@@ -1052,19 +1158,19 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><b>E　大自然的美術課：</b>植物敲拓染 DIY 製作</li>
         </ul>
         <p class="small muted" style="margin-top:8px">以上是 890 元 DM 的五選一。480 元戶外教學 DM 是四選一，沒有湯圓搓搓樂。</p>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>方案 A 午餐（任選一種）</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>方案 A 午餐（任選一種）</h3></summary>
         <h4>A 方案：精緻合菜（10～12 人一桌）</h4>
         <p>郁香可口嫩烤雞、幸福紅蝦彩時蔬、富貴吉祥佛跳牆、香酥炸物蝦卷盤、海陸黃金船鍋物、生機季節田園蔬、清蒸蔥花鮮鱸魚、黃金櫻蝦米糕飯、寶島四季水果盤。</p>
         <p>加碼贈送飲料自助吧：美式咖啡、卡布奇諾、義式咖啡、拿鐵、烏龍茶、水果茶、牛奶（巧克力）霜淇淋等（店家保有適時調整之權力）。</p>
         <h4>B 方案：烤肉（10 人一組）</h4>
         <p>極品鮮 Q 九孔鮑、特級紅袍大白蝦、老饕極品雪花牛、本地黑豬釀香腸、郁香軟酥嫩烤雞、本地黑豬霜降肉、香格里拉烤培根、香草薄鹽烤鯖魚、岩燒醬香里肌肉、北海風味鱈魚丸、椒鹽燒烤杏鮑菇、薄切白玉百頁片、四季鮮時蔬、碧綠田園蔬、天婦羅甜不辣、QQ 韓式白年糕、小巧香酥小肉丸、五香方豆乾、涼拌翠毛豆、方形白吐司、紅茶、佐料烤肉醬配套、烤肉用具（因應食材供應，店家保有適時調整之權力）。</p>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>另一張 DM：戶外教學行程　團體價 480 元／人</h3>
+      <details class="panel wide" open data-fold>
+        <summary><h3>另一張 DM：戶外教學行程　團體價 480 元／人</h3></summary>
         <p class="small muted">資料夾裡還有這張 DM。摘要的方案表沒有列 480 元這個價格。</p>
         <ol class="steps" style="margin-top:8px">
           <li><time>09:30–09:50</time><span>千郁相見歡：集合，領隊帶隊至休息區</span></li>
@@ -1077,12 +1183,12 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li><time>14:10～</time><span>團體大合照，平安賦歸</span></li>
         </ol>
         <div class="note">兩張 DM 共同註明：本優惠行程 30 人以上成團，報價價格未含車資、保險及稅金。午餐菜色如遇缺貨或其他不可抗力因素，將適度調整為同級菜色。圖片僅供參考，行程可依需求調整。</div>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>農場補充確認事項（LINE 回覆摘要）</h3>
+      <details class="panel wide" open>
+        <summary><h3>農場補充確認事項（LINE 回覆摘要）</h3></summary>
         <div class="tablewrap">
-          <table>
+          <table class="stack">
             <thead><tr><th>項目</th><th>農場回覆摘要</th></tr></thead>
             <tbody>
               <tr><td>日期</td><td class="num">2027 年 3/6、3/13、3/27、4/17（週六），農場回覆當時皆尚可預約。</td></tr>
@@ -1096,10 +1202,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
             </tbody>
           </table>
         </div>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>仍待確認 <span class="chip todo">6 項</span></h3>
+      <details class="panel" open>
+        <summary><h3>仍待確認 <span class="chip todo">6 項</span></h3></summary>
         <ol>
           <li>一般取消時的費用及訂金退還方式。</li>
           <li>最晚確認人數日期、臨時減少人數是否退費。</li>
@@ -1108,10 +1214,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li>雨天替代活動的實際流程、分流方式及是否另收費。</li>
           <li>正式報價單、保險及稅金等費用明細。</li>
         </ol>
-      </div>
+      </details>
 
-      <div class="panel">
-        <h3>DM 上的農場介紹</h3>
+      <details class="panel" open data-fold>
+        <summary><h3>DM 上的農場介紹</h3></summary>
         <ul>
           <li>食農教育＋環境生態＋文化體驗＋體能運動＋美感教育</li>
           <li>獲農業部年度遊程優等獎，配合 108 課綱設計</li>
@@ -1120,20 +1226,20 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
           <li>環境部及桃園市政府核定之環保餐廳及環保標章旅店</li>
         </ul>
         <p class="small muted" style="margin-top:8px">以上為農場 DM 的自述。</p>
-      </div>
+      </details>
 
-      <div class="panel wide">
-        <h3>DM 與摘要</h3>
+      <details class="panel wide" open>
+        <summary><h3>DM 與摘要</h3></summary>
         <div class="gallery" data-gallery="qianyu-doc"></div>
-      </div>
-      <div class="panel wide">
-        <h3>場地照片</h3>
+      </details>
+      <details class="panel wide" open>
+        <summary><h3>場地照片</h3></summary>
         <div class="gallery" data-gallery="qianyu-venue"></div>
-      </div>
-      <div class="panel wide">
-        <h3>活動與餐點照片</h3>
+      </details>
+      <details class="panel wide" open>
+        <summary><h3>活動與餐點照片</h3></summary>
         <div class="gallery" data-gallery="qianyu-act"></div>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -1172,10 +1278,13 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
   </div>
 </footer>
 
+<button type="button" class="totop" id="totop" aria-label="回到頁面最上方" hidden>↑</button>
+
 <dialog id="lb" aria-label="放大檢視">
   <div class="lb-inner">
     <div class="lb-bar">
       <div class="lb-cap" id="lb-cap"></div>
+      <button type="button" id="lb-zoom">放大</button>
       <button type="button" id="lb-close">關閉</button>
     </div>
     <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
@@ -1235,13 +1344,103 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
       ["qianyu-soap-diy","手工皂 DIY",0]
     ]
   };
+  var doc = document.documentElement;
+  var nav = document.querySelector(".nav"), navWrap = nav.querySelector(".wrap");
+  function setNavH(){ doc.style.setProperty("--navh", nav.offsetHeight + "px"); }
+  setNavH();
+  window.addEventListener("resize", setNavH);
+
+  // 手機：篇幅長的參考資料先收合，點標題展開
+  if (window.matchMedia("(max-width: 640px)").matches) {
+    document.querySelectorAll("details.panel[data-fold]").forEach(function(d){ d.open = false; });
+  }
+
+  // 表格在手機改成小卡時，替每格補上欄名
+  document.querySelectorAll("table.stack").forEach(function(t){
+    var heads = [].map.call(t.querySelectorAll("thead th"), function(th){ return th.textContent.trim(); });
+    if (heads.length < 3) return;
+    t.querySelectorAll("tbody tr").forEach(function(tr){
+      [].forEach.call(tr.children, function(td, k){
+        if (k > 0 && heads[k] && !td.hasAttribute("data-label")) td.setAttribute("data-label", heads[k]);
+      });
+    });
+  });
+
+  // 比較表：只看某一個農場、跳到某個項目
+  var cmp = document.querySelector(".cmp"), tools = document.getElementById("cmp-tools"),
+      jump = document.getElementById("cmp-jump");
+  var rows = [].slice.call(cmp.querySelectorAll(".cmp-row"));
+  rows.forEach(function(r, k){
+    r.id = "row-" + (k + 1);
+    var o = document.createElement("option");
+    o.value = r.id;
+    o.textContent = r.querySelector("h3").firstChild.textContent.trim();
+    jump.appendChild(o);
+  });
+  jump.addEventListener("change", function(){
+    var el = document.getElementById(jump.value);
+    if (el) el.scrollIntoView({behavior: "instant", block: "start"});
+    jump.value = "";
+  });
+  var segBtns = [].slice.call(tools.querySelectorAll("button"));
+  segBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var box = tools.getBoundingClientRect();
+      var stuck = box.top <= nav.offsetHeight + 1;
+      var keep = null;
+      rows.forEach(function(r){ if (!keep && r.getBoundingClientRect().bottom > box.bottom + 1) keep = r; });
+      cmp.setAttribute("data-show", b.getAttribute("data-show"));
+      segBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      if (stuck && keep) keep.scrollIntoView({behavior: "instant", block: "start"});
+    });
+  });
+
+  // 導覽列標出目前區塊；回到最上方
+  var links = [].slice.call(nav.querySelectorAll("a"));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  var toTop = document.getElementById("totop"), active = -2, ticking = false;
+  function onScroll(){
+    ticking = false;
+    var line = nav.offsetHeight + 30, cur = -1;
+    secs.forEach(function(sec, k){ if (sec && sec.getBoundingClientRect().top <= line) cur = k; });
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) cur = secs.length - 1;
+    if (cur !== active) {
+      active = cur;
+      links.forEach(function(a, k){ if (k === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      if (cur >= 0) {
+        var a = links[cur];
+        navWrap.scrollTo({left: a.offsetLeft - (navWrap.clientWidth - a.offsetWidth) / 2, behavior: "smooth"});
+      }
+    }
+    toTop.hidden = window.scrollY < 900;
+  }
+  window.addEventListener("scroll", function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  onScroll();
+  toTop.addEventListener("click", function(){ window.scrollTo({top: 0, behavior: "instant"}); });
+
+  // 圖片放大檢視
   var lb = document.getElementById("lb"), img = document.getElementById("lb-img"),
       cap = document.getElementById("lb-cap"), count = document.getElementById("lb-count"),
-      stage = document.getElementById("lb-stage");
-  var cur = null, idx = 0;
+      stage = document.getElementById("lb-stage"), zoomBtn = document.getElementById("lb-zoom");
+  var cur = null, idx = 0, zoomed = false;
 
+  function setZoom(on, rx, ry){
+    zoomed = on;
+    stage.classList.toggle("zoom", on);
+    zoomBtn.textContent = on ? "縮小" : "放大";
+    if (on) {
+      var w = Math.min(img.naturalWidth || 1400, Math.max(stage.clientWidth * 2.4, 900));
+      img.style.width = w + "px";
+      stage.scrollLeft = (rx == null ? 0.5 : rx) * img.offsetWidth - stage.clientWidth / 2;
+      stage.scrollTop = (ry == null ? 0 : ry) * img.offsetHeight - stage.clientHeight / 2;
+    } else {
+      img.style.width = "";
+      stage.scrollLeft = 0;
+    }
+  }
   function show(){
     var it = G[cur][idx];
+    setZoom(false);
     img.src = "assets/" + it[0] + ".jpg";
     img.alt = it[1];
     cap.textContent = it[1];
@@ -1257,16 +1456,19 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 
   document.querySelectorAll(".gallery").forEach(function(el){
     var g = el.getAttribute("data-gallery");
+    el.insertAdjacentHTML("beforebegin", '<p class="small muted gal-hint">點圖片可放大<span class="m">，左右滑動看更多</span>。</p>');
     G[g].forEach(function(it, i){
       var b = document.createElement("button");
       b.type = "button";
       b.className = "shot" + (it[2] ? " doc" : "");
       var im = document.createElement("img");
-      im.src = "assets/thumbs/" + it[0] + ".jpg";
+      im.loading = "lazy";
+      im.decoding = "async";
       im.alt = it[1];
-      var s = document.createElement("span");
-      s.textContent = it[1];
-      b.appendChild(im); b.appendChild(s);
+      im.src = "assets/thumbs/" + it[0] + ".jpg";
+      var sp = document.createElement("span");
+      sp.textContent = it[1];
+      b.appendChild(im); b.appendChild(sp);
       b.addEventListener("click", function(){ open(g, i); });
       el.appendChild(b);
     });
@@ -1274,10 +1476,28 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
   document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
   document.getElementById("lb-prev").addEventListener("click", function(){ step(-1); });
   document.getElementById("lb-next").addEventListener("click", function(){ step(1); });
+  zoomBtn.addEventListener("click", function(){ setZoom(!zoomed); });
+  img.addEventListener("click", function(e){
+    var r = img.getBoundingClientRect();
+    if (zoomed) setZoom(false);
+    else setZoom(true, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
   lb.addEventListener("keydown", function(e){
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });
+  // 手指左右滑動換下一張（放大時不換，讓手指可以平移圖片）
+  var tx = 0, ty = 0, one = false;
+  stage.addEventListener("touchstart", function(e){
+    one = e.touches.length === 1;
+    if (one) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+  }, {passive: true});
+  stage.addEventListener("touchend", function(e){
+    if (!one || zoomed || e.touches.length) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, {passive: true});
 })();
 </script>
 </body>
