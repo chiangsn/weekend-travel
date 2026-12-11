@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三個農場比較｜幼兒園親子郊遊</title>
+<meta name="description" content="文山農場、準休閒農場、千郁休閒農場的費用、活動、停車、雨天備案比較，給幼兒園家長代表討論用。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 版面想法：上方先給結論用的摘要與費用條，中段是逐項對照表，下方是三個農場各自的完整資料與原始 DM */
+  --bg:#f3f6f1;
+  --surface:#ffffff;
+  --ink:#1b2620;
+  --muted:#5a685f;
+  --line:#dbe3d9;
+  --accent:#1d6a52;
+  --ws:#2c7a4b;      /* 文山：茶綠 */
+  --ws-soft:#e6f2ea;
+  --jun:#2460a6;     /* 準：藍 */
+  --jun-soft:#e5eef9;
+  --qy:#b4406a;      /* 千郁：玫瑰紅 */
+  --qy-soft:#f9e8ee;
+  --warn-bg:#fff2cf;
+  --warn-ink:#6f4b00;
+  --na-bg:#eceeeb;
+  --na-ink:#59625c;
+  --display:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --radius:14px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.5rem)}
+h2{font-size:clamp(1.35rem,3.6vw,1.8rem)}
+h3{font-size:1.15rem}
+h4{font-size:1rem;font-family:var(--body);font-weight:700}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25em}
+li+li{margin-top:.2em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+
+/* 導覽列 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(243,246,241,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.nav a.ws{border-color:var(--ws);color:var(--ws)}
+.nav a.jun{border-color:var(--jun);color:var(--jun)}
+.nav a.qy{border-color:var(--qy);color:var(--qy)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 頁首 */
+header.top{padding:36px 0 8px}
+header.top p.lead{margin-top:10px;max-width:40em;color:var(--muted)}
+.plan{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.plan dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin:10px 0 0}
+.plan dt{font-size:.8rem;color:var(--muted)}
+.plan dd{margin:0;font-weight:700}
+.plan .src{margin-top:10px}
+
+section.block{padding:34px 0 6px}
+section.block>.wrap>h2{margin-bottom:6px}
+section.block>.wrap>p.intro{color:var(--muted);max-width:44em;margin-bottom:16px}
+
+/* 標籤 */
+.chip{display:inline-block;font-size:.78rem;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:999px;white-space:nowrap;vertical-align:.08em}
+.chip.todo{background:var(--warn-bg);color:var(--warn-ink)}
+.chip.na{background:var(--na-bg);color:var(--na-ink)}
+.chip.ok{background:var(--ws-soft);color:var(--ws)}
+.chip.age-all{background:#e3f3e6;color:#1f6b3a}
+.chip.age-up{background:var(--warn-bg);color:var(--warn-ink)}
+.farmtag{display:inline-block;font-family:var(--display);font-weight:700;font-size:.9rem;padding:1px 10px;border-radius:6px;color:#fff;white-space:nowrap}
+.ws .farmtag,.farmtag.ws{background:var(--ws)}
+.jun .farmtag,.farmtag.jun{background:var(--jun)}
+.qy .farmtag,.farmtag.qy{background:var(--qy)}
+
+/* 摘要卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:var(--radius);padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.card.ws{--c:var(--ws)} .card.jun{--c:var(--jun)} .card.qy{--c:var(--qy)}
+.card h3{font-size:1.35rem;color:var(--c)}
+.card .where{font-size:.9rem;color:var(--muted)}
+.card .price{font-size:1.05rem;font-weight:700}
+.card .price b{font-size:1.5rem;font-family:var(--display);color:var(--c)}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px}
+.card a.more{margin-top:auto;font-weight:700;color:var(--c)}
+
+/* 費用條 */
+.bars{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 18px 14px}
+.bargroup{padding:12px 0}
+.bargroup+.bargroup{border-top:1px dashed var(--line)}
+.bargroup h3{margin-bottom:8px}
+.bargroup.ws{--c:var(--ws)} .bargroup.jun{--c:var(--jun)} .bargroup.qy{--c:var(--qy)}
+.bargroup h3{color:var(--c)}
+.bar{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 5.2em;align-items:center;gap:4px 12px;padding:3px 0}
+.bar .lab{font-size:.92rem}
+.bar .track{height:16px;background:#eef2ec;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--c);border-radius:4px}
+.bar .val{font-weight:700;text-align:right}
+.bars .note{margin-top:8px}
+@media (max-width:640px){
+  .bar{grid-template-columns:minmax(0,1fr) 5.2em}
+  .bar .lab{grid-column:1/-1}
+}
+
+/* 對照表 */
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.cmp-head,.cmp-row{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr))}
+.cmp-head{position:sticky;top:50px;z-index:5;background:var(--surface);border-bottom:2px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+.cmp-head>div{padding:10px 14px}
+.cmp-row{border-top:1px solid var(--line)}
+.cmp-row:first-of-type{border-top:0}
+.cmp-row>h3{padding:14px;font-size:1rem;background:#f8faf7}
+.cmp-row>.cell{padding:14px;border-left:1px solid var(--line);font-size:.94rem;min-width:0;overflow-wrap:anywhere}
+.cmp-row>.cell .farmtag{display:none}
+.cell p+p,.cell p+ul,.cell ul+p{margin-top:.45em}
+.cell b.big{font-size:1.2rem;font-family:var(--display)}
+.cell.ws b.big{color:var(--ws)} .cell.jun b.big{color:var(--jun)} .cell.qy b.big{color:var(--qy)}
+@media (max-width:820px){
+  .cmp{background:transparent;border:0;display:grid;gap:12px}
+  .cmp-head{display:none}
+  .cmp-row{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .cmp-row:first-of-type{border-top:1px solid var(--line)}
+  .cmp-row>h3{font-size:1.1rem;padding:10px 14px}
+  .cmp-row>.cell{border-left:0;border-top:1px solid var(--line);padding:12px 14px}
+  .cmp-row>.cell .farmtag{display:inline-block;margin-bottom:6px}
+}
+
+/* 各農場細節 */
+.farm{--c:var(--accent)}
+.farm.ws{--c:var(--ws);--soft:var(--ws-soft)} .farm.jun{--c:var(--jun);--soft:var(--jun-soft)} .farm.qy{--c:var(--qy);--soft:var(--qy-soft)}
+.farm .banner{background:var(--c);color:#fff;border-radius:var(--radius);padding:18px 20px}
+.farm .banner h2{font-size:clamp(1.5rem,4.5vw,2rem)}
+.farm .banner p{opacity:.92;margin-top:4px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px}
+.contact dt{font-size:.8rem;color:var(--muted)}
+.contact dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.panel.wide{grid-column:1/-1}
+.panel>h3{color:var(--c);margin-bottom:10px}
+.panel h4{margin:14px 0 6px}
+.panel h4:first-of-type{margin-top:0}
+.panel p+p,.panel p+ul,.panel ul+p{margin-top:.5em}
+.panel .note{background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.82rem;color:var(--muted);font-weight:700;white-space:nowrap}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);margin:0}
+.steps li:last-child{border-bottom:0}
+.steps time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--c);white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;list-style:none;padding:0}
+.flow li{margin:0;background:var(--soft);border-radius:6px;padding:2px 9px;font-size:.92rem}
+.flow li:not(:last-child)::after{content:"→";margin-left:8px;color:var(--c);font-weight:700}
+.flow li.meal{background:#f1f1ee;color:var(--muted)}
+.acts{list-style:none;padding:0;display:grid;gap:10px}
+.acts>li{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.acts .name{font-weight:700}
+.acts .desc{font-size:.92rem;color:var(--muted);margin-top:2px}
+.pricelist{list-style:none;padding:0}
+.pricelist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;border-bottom:1px dashed var(--line);margin:0}
+.pricelist li:last-child{border-bottom:0}
+.pricelist .p{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pricelist .d{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:10px}
+details>summary{cursor:pointer;font-weight:700;padding:9px 0;color:var(--c)}
+details[open]{padding-bottom:10px}
+
+/* 照片 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.shot{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:0;overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.shot.doc img{aspect-ratio:3/4}
+.shot span{padding:6px 8px;font-size:.82rem;line-height:1.4}
+.shot:hover{border-color:var(--c)}
+dialog#lb{border:0;padding:0;background:#111;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100vh;max-height:100dvh}
+dialog#lb::backdrop{background:#111}
+#lb .lb-inner{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lb .lb-bar{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#lb .lb-cap{flex:1;font-size:.95rem;min-width:0}
+#lb .lb-stage{overflow:auto;display:grid;place-items:start center;padding:0 8px}
+#lb .lb-stage img{max-width:min(100%,1400px);height:auto}
+#lb .lb-stage.fit{place-items:center}
+#lb .lb-stage.fit img{max-height:100%;width:auto;object-fit:contain}
+#lb button{appearance:none;font:inherit;font-weight:700;color:#fff;background:#333;border:1px solid #666;border-radius:8px;padding:7px 14px;cursor:pointer}
+#lb button:hover{background:#444}
+#lb .lb-foot{display:flex;justify-content:center;gap:10px;padding:8px 12px 12px;align-items:center}
+#lb .lb-count{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
+
+footer{margin-top:40px;padding:26px 0 46px;border-top:1px solid var(--line);background:var(--surface)}
+footer h2{font-size:1.25rem;margin-bottom:10px}
+footer li{font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 28px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="頁內導覽">
+  <div class="wrap">
+    <a href="#overview">總覽</a>
+    <a href="#cost">每人費用</a>
+    <a href="#compare">逐項比較</a>
+    <a class="ws" href="#wenshan">文山農場</a>
+    <a class="jun" href="#jun">準休閒農場</a>
+    <a class="qy" href="#qianyu">千郁休閒農場</a>
+    <a href="#sources">資料來源</a>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="wrap">
+    <h1>三個農場比較</h1>
+    <p class="lead">幼兒園親子郊遊的候選場地：文山農場、準休閒農場、千郁休閒農場。內容整理自三個農場提供的 DM、入園須知與 LINE 回覆摘要。</p>
+    <div class="plan">
+      <h3>這次活動的規劃</h3>
+      <dl>
+        <div><dt>參加規模</dt><dd>幼兒 58 位（約 3～6 歲），總人數約 150 人</dd></div>
+        <div><dt>預計日期</dt><dd class="num">2027 年 3/6、3/13、3/27、4/17（週六）</dd></div>
+        <div><dt>交通方式</dt><dd>自行開車，預估 40～50 輛</dd></div>
+      </dl>
+      <p class="src small muted">來源：「千郁休閒農場｜幼兒園親子郊遊簡略版」摘要。</p>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="overview">
+  <div class="wrap">
+    <h2>總覽</h2>
+    <p class="intro">每個農場一張卡片，價格都是每人、新臺幣。</p>
+    <div class="cards">
+      <article class="card ws">
+        <h3>文山農場</h3>
+        <p class="where">新北市新店區・新北市農會文山農場</p>
+        <p>茶文化體驗：採茶、製茶解說、泡茶講座、茶凍 DIY、生態導覽，另有葉拓提袋、貓頭鷹筆筒、拉泡泡。</p>
+        <p class="price">套裝行程 <b class="num">450</b> 元，餐點另計</p>
+        <div class="chips">
+          <span class="chip todo">須知有效期限到 2026.12.31</span>
+          <span class="chip na">山坡地形、非無障礙空間</span>
+          <span class="chip ok">免費停車場約 100 部</span>
+        </div>
+        <a class="more" href="#wenshan">看文山農場完整資料</a>
+      </article>
+      <article class="card jun">
+        <h3>準休閒農場</h3>
+        <p class="where">新北市五股區・JUN FARM</p>
+        <p>16 項活動任選 2～4 項：蝴蝶、昆蟲、青蛙、竹節蟲導覽，彩繪與盆栽 DIY，泡泡、氣球傘等草原遊戲。</p>
+        <p class="price">活動 <b class="num">290～420</b> 元，用餐 <span class="num">80～160</span> 元</p>
+        <div class="chips">
+          <span class="chip ok">每項活動標示適合年齡</span>
+          <span class="chip na">停車、雨天、訂金：資料未載明</span>
+        </div>
+        <a class="more" href="#jun">看準休閒農場完整資料</a>
+      </article>
+      <article class="card qy">
+        <h3>千郁休閒農場</h3>
+        <p class="where">桃園市蘆竹區・林口交流道車程五分鐘</p>
+        <p>米食文化體驗（搗麻糬或磨擂茶）、DIY、迷你高爾夫、草地團康、丟沙包、親近小兔子和土雞。</p>
+        <p class="price">方案 B <b class="num">300～380</b> 元；方案 A <b class="num">890</b> 元</p>
+        <div class="chips">
+          <span class="chip ok">已回覆停車與雨天備案</span>
+          <span class="chip todo">6 項待確認</span>
+        </div>
+        <a class="more" href="#qianyu">看千郁休閒農場完整資料</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cost">
+  <div class="wrap">
+    <h2>每人費用</h2>
+    <p class="intro">把活動和午餐加在一起看。橫條長度依金額比例畫，滿格是 900 元。</p>
+    <div class="bars">
+      <div class="bargroup ws">
+        <h3>文山農場</h3>
+        <div class="bar"><span class="lab">套裝行程 450 ＋ 自備餐清潔費 40</span><span class="track"><span class="fill" style="width:54.4%"></span></span><span class="val num">490 元</span></div>
+        <div class="bar"><span class="lab">套裝行程 450 ＋ 便當或麵包餐盒 120</span><span class="track"><span class="fill" style="width:63.3%"></span></span><span class="val num">570 元</span></div>
+      </div>
+      <div class="bargroup jun">
+        <h3>準休閒農場</h3>
+        <div class="bar"><span class="lab">2 項活動 290 ＋ 4 菜 1 湯 80</span><span class="track"><span class="fill" style="width:41.1%"></span></span><span class="val num">370 元</span></div>
+        <div class="bar"><span class="lab">3 項活動 350 ＋ 4 菜 1 湯 80</span><span class="track"><span class="fill" style="width:47.8%"></span></span><span class="val num">430 元</span></div>
+        <div class="bar"><span class="lab">4 項活動 420 ＋ 4 菜 1 湯 80</span><span class="track"><span class="fill" style="width:55.6%"></span></span><span class="val num">500 元</span></div>
+        <div class="bar"><span class="lab">4 項活動 420 ＋ 7 菜 1 湯（3 肉）160</span><span class="track"><span class="fill" style="width:64.4%"></span></span><span class="val num">580 元</span></div>
+      </div>
+      <div class="bargroup qy">
+        <h3>千郁休閒農場</h3>
+        <div class="bar"><span class="lab">方案 B 半日，不含午餐</span><span class="track"><span class="fill" style="width:33.3%"></span></span><span class="val num">300 元</span></div>
+        <div class="bar"><span class="lab">方案 B 自備午餐</span><span class="track"><span class="fill" style="width:37.8%"></span></span><span class="val num">340 元</span></div>
+        <div class="bar"><span class="lab">方案 B 含午餐（農場供餐）</span><span class="track"><span class="fill" style="width:42.2%"></span></span><span class="val num">380 元</span></div>
+        <div class="bar"><span class="lab">方案 A 幼兒園親子遊程（含合菜或烤肉）</span><span class="track"><span class="fill" style="width:98.9%"></span></span><span class="val num">890 元</span></div>
+      </div>
+      <p class="note small muted">文山與準的合計是本頁把農場的活動單價和餐費單價相加；千郁的數字來自摘要。千郁 DM 註明報價未包含車資、保險及稅金。</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="compare">
+  <div class="wrap">
+    <h2>逐項比較</h2>
+    <p class="intro">
+      <span class="chip na">資料未載明</span> 表示農場提供的資料裡沒有寫到；
+      <span class="chip todo">待確認</span> 表示農場已回覆但細節還沒確定。
+    </p>
+
+    <div class="cmp">
+      <div class="cmp-head" aria-hidden="true">
+        <div></div>
+        <div><span class="farmtag ws">文山農場</span></div>
+        <div><span class="farmtag jun">準休閒農場</span></div>
+        <div><span class="farmtag qy">千郁休閒農場</span></div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>地點</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>新北市新店區湖子內路 100 號</p>
+          <p class="small"><a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B9%96%E5%AD%90%E5%85%A7%E8%B7%AF100%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟</a></p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>新北市五股區新五路二段 70 號</p>
+          <p class="small"><a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E4%BA%94%E8%82%A1%E5%8D%80%E6%96%B0%E4%BA%94%E8%B7%AF%E4%BA%8C%E6%AE%B570%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟</a></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>桃園市蘆竹區八德二路 288 號（林口交流道車程五分鐘）</p>
+          <p class="small"><a href="https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E5%9C%92%E5%B8%82%E8%98%86%E7%AB%B9%E5%8D%80%E5%85%AB%E5%BE%B7%E4%BA%8C%E8%B7%AF288%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖開啟</a></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>活動費用<br><span class="small muted">每人</span></h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p><b class="big num">450 元</b> 套裝行程（A、B、C 三種組合）</p>
+          <p>含入場清潔費、公共意外責任險、體驗活動材料費、導覽人員。餐點另計。</p>
+          <p class="small muted">也可以不選套裝，改付入園費（20 人以上團體：成人 150、13 歲以下 100）再加單項活動 30～250 元。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><b class="big num">290 元</b> 2 項活動</p>
+          <p><b class="big num">350 元</b> 3 項活動</p>
+          <p><b class="big num">420 元</b> 4 項活動</p>
+          <p>從 16 項活動裡選，每項 40 分鐘。用餐另計。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p><b class="big num">380 元</b> 方案 B 含午餐</p>
+          <p><b class="big num">340 元</b> 方案 B 自備午餐</p>
+          <p><b class="big num">300 元</b> 方案 B 半日，不含午餐</p>
+          <p><b class="big num">890 元</b> 方案 A 幼兒園親子遊程，含米食文化、DIY、戶外體驗及午餐</p>
+          <p class="small muted">DM 註明報價未包含車資、保險及稅金。各方案適用情形 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>午餐</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <ul>
+            <li>台式便當或麵包餐盒 <b class="num">120 元／個</b></li>
+            <li>烤肉派對（金額見農場烤肉菜單）</li>
+            <li>景觀餐廳合菜（金額見農場餐廳菜單）</li>
+            <li>自備餐，加收清潔費 <b class="num">40 元／人</b></li>
+          </ul>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>桌菜 6 種，<b class="num">80～160 元／人</b></p>
+          <ul>
+            <li class="num">4 菜 1 湯（1 肉 3 菜）80</li>
+            <li class="num">5 菜 1 湯（1 肉 4 菜）100</li>
+            <li class="num">5 菜 1 湯（2 肉 3 菜）110</li>
+            <li class="num">6 菜 1 湯（2 肉 4 菜）130</li>
+            <li class="num">7 菜 1 湯（2 肉 5 菜）150</li>
+            <li class="num">7 菜 1 湯（3 肉 4 菜）160</li>
+          </ul>
+          <p>能否自備餐 <span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p><b>方案 B：</b>農場供餐（含在 380 元內），或自備午餐折抵 40 元。</p>
+          <p><b>方案 A：</b>精緻合菜（10～12 人一桌）或烤肉（10 人一組）二選一，含在 890 元內。合菜加贈飲料自助吧。</p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>150 人試算</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <ul>
+            <li class="num">套裝＋便當 570 × 150 ＝ <b>85,500 元</b></li>
+            <li class="num">套裝＋自備餐 490 × 150 ＝ <b>73,500 元</b></li>
+          </ul>
+          <p class="small muted">本頁依單價計算，沒有扣除未滿 3 歲免費陪同的幼兒。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <ul>
+            <li class="num">2 項＋4 菜 1 湯 370 × 150 ＝ <b>55,500 元</b></li>
+            <li class="num">4 項＋4 菜 1 湯 500 × 150 ＝ <b>75,000 元</b></li>
+            <li class="num">4 項＋7 菜 1 湯（3 肉）580 × 150 ＝ <b>87,000 元</b></li>
+          </ul>
+          <p class="small muted">本頁依單價計算，沒有扣除 2 歲以下免費的幼兒。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <ul>
+            <li class="num">方案 B 含午餐：約 <b>57,000 元</b></li>
+            <li class="num">方案 B 自備午餐：約 <b>51,000 元</b></li>
+            <li class="num">方案 B 半日：約 <b>45,000 元</b></li>
+            <li class="num">方案 A：約 <b>133,500 元</b></li>
+          </ul>
+          <p class="small muted">摘要原有的估算。實際費用依最終人數及正式報價為準。</p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>大人和幼兒怎麼收</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>大人、家長也需要支付體驗活動費用，不提供陪同共做。</p>
+          <p>不足 3 歲可陪同家長免費參加，不另提供材料、餐點（限 1:1 陪伴）。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>2 歲以下不收費。</p>
+          <p>2 歲以上大人小孩收費都一樣。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>方案 B 大人、孩童同價。</p>
+          <p>老師／工作人員：農場回覆「15:1 優惠免費」，免費名額計算及適用對象 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>活動內容</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>茶文化為主，三種套裝組合：</p>
+          <ul>
+            <li><b>A：</b>採茶體驗、製茶解說、泡茶講座、生態導覽</li>
+            <li><b>B：</b>茶凍 DIY、生態導覽或採茶（2 選 1）、貓頭鷹筆筒或葉拓提袋（2 選 1）、拉泡泡</li>
+            <li><b>C：</b>茶凍 DIY、生態導覽、採茶體驗、茶點慢時光</li>
+          </ul>
+          <p class="small muted">套裝內容不能替換，自動放棄不退費。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>四類共 16 項，自己搭配：</p>
+          <ul>
+            <li><b>室內主題導覽：</b>蝴蝶、昆蟲、青蛙、竹節蟲</li>
+            <li><b>戶外生態探索：</b>濕地探險、植物的故事、好鼻師（香草）</li>
+            <li><b>DIY：</b>彩繪甲蟲撲滿、彩繪青蛙風鈴、彩繪風箏、香草盆栽、環保拓印袋</li>
+            <li><b>草原活動：</b>泡泡王國、氣球傘、九宮格、水火箭</li>
+          </ul>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <ul>
+            <li>米食文化體驗：搗麻糬，或可換成磨擂茶（方案 A）</li>
+            <li>DIY 五選一：香草盆栽、多肉盆栽、彩虹手工皂、湯圓搓搓樂、植物敲拓染</li>
+            <li>迷你高爾夫或水槍遊戲、果樹區生態尋寶、百年檜木老屋巡禮</li>
+            <li>丟沙包、彩繪圍牆拍照、親近小兔子和土雞</li>
+            <li>彩色遊龍道、團體合照</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>適合 3～6 歲嗎</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>各項活動沒有標示適合年齡 <span class="chip na">資料未載明</span></p>
+          <p>須知只在彩繪香菇陀螺寫了「小小朋友的最愛」。</p>
+          <p>園區多屬山坡地形，非無障礙空間。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>每項都有標示：</p>
+          <ul>
+            <li><span class="chip age-all">適合所有年齡</span> 室內導覽 4 項、DIY 5 項、泡泡王國</li>
+            <li><span class="chip age-all">二年級以下</span> 氣球傘</li>
+            <li><span class="chip age-up">較適合小學以上</span> 濕地探險（三年級以上）、植物的故事、好鼻師、九宮格</li>
+            <li><span class="chip age-up">小四以上才可選</span> 水火箭</li>
+          </ul>
+          <p class="small muted">香草盆栽、環保拓印袋：低年級以下參加時，大人至少佔全體人數四分之一。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>方案 A 的 DM 名稱就是「幼兒園親子遊程」。</p>
+          <p>各項活動沒有逐一標示適合年齡 <span class="chip na">資料未載明</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>行程時間</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p class="num">入園須知寫約 10:00～15:00，DM 寫約 09:30～15:00。</p>
+          <p>可討論滾動式調整，順序可能視場地情形變更。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p class="num">範例流程（4 項活動）：9:30 集合，15:00 結束。</p>
+          <p class="num">每項活動 40 分鐘，用餐 11:40～13:00。調整請洽業務人員。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p class="num">方案 B：10:00～14:30</p>
+          <p class="num">方案 A：09:30～14:00</p>
+          <p>行程可依需求調整。</p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>停車</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>大門管制站前停車場免費，約可停轎車 <b>100 部</b>或遊覽車 20 部。</p>
+          <p>園區人車分道，車輛要開進園區每部汽車收 100 元、機車 50 元。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>免費停車場可停 <b>50 輛以上</b>，周邊白線可停，整體至少 100 多輛。</p>
+          <p>團體停車位能否預留 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>大眾運輸</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>捷運新店站轉新店客運烏來線（849 號，每 20 分鐘一班），車程約 15 分鐘，伸仗板站下車往回走 50 公尺。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+          <p class="small muted">DM 只寫林口交流道車程五分鐘。</p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>雨天</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>套裝行程遇雨怎麼安排 <span class="chip na">資料未載明</span></p>
+          <p>DM 註明天候不佳或不可抗力時，園區保有取消或變更活動的權利。</p>
+          <p class="small muted">室內教室與雨棚是另外收費的場地：農民教室 4,000～5,000 元／時段、大雨棚 6,000 元、小雨棚 4,000 元。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>雨天安排 <span class="chip na">資料未載明</span></p>
+          <p class="small muted">16 項活動裡，室內主題導覽 4 項在教室和溫室館內進行。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>約 150 人可安排室內活動，農場表示室內場地沒有問題，並有雨天備案。</p>
+          <p>替代活動流程及是否另收費 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>預約與訂金</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>20 人以上團體預約制。</p>
+          <p>預約登記後一週內繳交訂金，逾期農場有權取消預約。訂金金額 <span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>DM 標示 30 人以上成團。</p>
+          <p>預約訂金 <b class="num">3,000 元</b>；活動當日下午 1 點前以現金或轉帳結清尾款。</p>
+          <p class="num">3/6、3/13、3/27、4/17 農場回覆當時皆尚可預約。</p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>延期與取消</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>除不可抗力因素（依政府公告為主）可延期外，不得要求退還訂金。</p>
+          <p>如需延期，最遲在活動前一週告知。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>除颱風或不可抗力（如地震）外，其他天候不佳原則上不延期，以室內雨備為主。</p>
+          <p>一般取消時的費用及訂金退還方式 <span class="chip todo">待確認</span></p>
+          <p>最晚確認人數日期、臨時減少人數是否退費 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>帶領人員與接待量</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>套裝價格含導覽人員。</p>
+          <p>分組方式、單日可接待人數 <span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+          <p class="small muted">活動內容可依年齡與人數調整，歡迎提前討論。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>DIY 及戶外體驗可協助分組，工作人員全程帶領。實際分組數及每組人數未提供。</p>
+          <p>農場表示單日可接待親子約 300～400 人。</p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>保險</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>場地清潔費含公共意外責任險，入園遊客由農場投保公共意外險。</p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p><span class="chip na">資料未載明</span></p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>DM 寫場所已投保公共意外責任險、食品業者投保產品責任保險。</p>
+          <p>DM 同時註明報價未包含車資、保險及稅金；保險及稅金費用明細 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>要帶、要注意</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <ul>
+            <li>備有輪椅兩張，免費借用（押金 500 元）</li>
+            <li>寵物友善</li>
+            <li>全場室內、雨棚空間禁菸</li>
+            <li>禁止丟擲鞭炮、氣（水）球，禁止接水使用充氣泳池</li>
+            <li>未經同意禁止使用自備卡拉 OK 等音響</li>
+          </ul>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <ul>
+            <li>穿輕便服裝與運動鞋</li>
+            <li>建議帶更換衣物、毛巾與防曬用品</li>
+            <li>彩繪用珠光顏料、拓印用繪布顏料，沾到衣服洗不掉，建議穿不怕髒的衣物</li>
+            <li>蝴蝶館 11 月～4 月為蝴蝶淡季</li>
+          </ul>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <ul>
+            <li>戶外教學 DM 寫午餐請自備環保餐具</li>
+            <li>午餐菜色如遇缺貨或不可抗力，會調整為同級菜色</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <h3>資料時效</h3>
+        <div class="cell ws"><span class="farmtag">文山農場</span>
+          <p>入園須知標示有效期限 <b class="num">2026.12.31</b>。</p>
+          <p>活動預計在 2027 年 3～4 月，2027 年的收費標準 <span class="chip todo">待確認</span></p>
+        </div>
+        <div class="cell jun"><span class="farmtag">準休閒農場</span>
+          <p>DM 沒有標示日期或有效期限。</p>
+        </div>
+        <div class="cell qy"><span class="farmtag">千郁休閒農場</span>
+          <p>摘要是針對 2027 年活動的農場回覆。DM 沒有標示有效期限。</p>
+          <p>正式報價單 <span class="chip todo">待確認</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 文山農場 ================= -->
+<section class="block farm ws" id="wenshan">
+  <div class="wrap">
+    <div class="banner">
+      <h2>文山農場</h2>
+      <p>新北市農會文山農場・雙北近郊的茶文化體驗</p>
+    </div>
+    <dl class="contact">
+      <div><dt>地址</dt><dd>新北市新店區湖子內路 100 號</dd></div>
+      <div><dt>電話</dt><dd><a href="tel:+886226667512">02-2666-7512</a>（聯絡人：管銷組）</dd></div>
+      <div><dt>傳真</dt><dd>2666-4284</dd></div>
+      <div><dt>官方 LINE</dt><dd>@wsfarm</dd></div>
+      <div><dt>官方網頁</dt><dd><a href="http://www.wsfa.com.tw" target="_blank" rel="noopener">www.wsfa.com.tw</a></dd></div>
+      <div><dt>開放時間</dt><dd>9:00～17:00，場勘及體驗活動均採預約制</dd></div>
+    </dl>
+
+    <div class="panels">
+      <div class="panel wide">
+        <h3>團體套裝行程　450 元／人</h3>
+        <p>包含入園費，餐點另計。DM 註明價格含入場清潔費、公共意外責任險、體驗活動材料費、導覽人員。</p>
+        <h4>A 組合</h4>
+        <ol class="flow"><li>採茶體驗</li><li>製茶解說</li><li class="meal">午休用餐</li><li>泡茶講座</li><li>生態導覽</li><li>自由活動</li></ol>
+        <h4>B 組合</h4>
+        <ol class="flow"><li>茶凍 DIY</li><li>生態導覽／採茶體驗（2 選 1）</li><li class="meal">午休用餐</li><li>貓頭鷹筆筒／葉拓創意提袋（2 選 1）</li><li>拉泡泡</li><li>享用茶凍＋自由活動</li></ol>
+        <h4>C 組合</h4>
+        <ol class="flow"><li>茶凍 DIY</li><li>生態導覽</li><li class="meal">午休用餐</li><li>採茶體驗</li><li>茶點慢時光（享用茶點／有機熱茶／茶凍）</li></ol>
+        <p class="small muted" style="margin-top:6px">C 組合最後一段，DM 寫的是「下午茶時光 → 享用茶凍＋自由活動」。</p>
+        <div class="note">
+          <ul>
+            <li>優惠方案，無法再做優惠與行程替換；自動放棄行程內容不退費。套裝不合需求時，可改選單項體驗活動。</li>
+            <li>大人、家長也需要支付體驗活動費用，不提供陪同共做。</li>
+            <li>不足 3 歲小孩可陪同家長免費參加，不另提供材料、餐點（限 1:1 陪伴）。</li>
+            <li class="num">活動時間：入園須知寫約 10:00～15:00，DM 寫約 09:30～15:00；可討論滾動式調整，順序可能視場地情形變更。</li>
+            <li>專案優惠不得與其他優惠或折扣活動合併使用。</li>
+            <li>天候不佳或不可抗拒之因素，園區保有取消或變更活動的權利。</li>
+          </ul>
+        </div>
+        <h4>綠茶製作　800 元／人（季節限定 6 月～9 月）</h4>
+        <ol class="flow"><li>採茶體驗（或提供茶菁）</li><li>實際炒茶、揉茶、烘乾</li><li class="meal">午休用餐</li><li>製茶解說與領取自製茶葉成品</li></ol>
+      </div>
+
+      <div class="panel">
+        <h3>搭配餐點</h3>
+        <ul class="pricelist">
+          <li><span>台式便當或麵包餐盒</span><span class="p">120 元／個</span></li>
+          <li><span>烤肉派對</span><span class="p">見烤肉菜單</span></li>
+          <li><span>景觀餐廳合菜</span><span class="p">見餐廳菜單</span></li>
+          <li><span>自備餐（餐食清潔費）</span><span class="p">40 元／人</span></li>
+        </ul>
+        <p class="small muted" style="margin-top:8px">烤肉菜單與餐廳菜單在農場官網，資料夾裡沒有。</p>
+      </div>
+
+      <div class="panel">
+        <h3>入園費（不選套裝時）</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>對象</th><th class="r">一般</th><th class="r">團體 20 人以上</th></tr></thead>
+            <tbody>
+              <tr><td>成人</td><td class="r">200 元</td><td class="r">150 元</td></tr>
+              <tr><td>幼童／敬老（13 歲以下、65 歲以上）</td><td class="r">125 元</td><td class="r">100 元</td></tr>
+              <tr><td>3 歲以下、80 歲以上</td><td class="r" colspan="2">免費入園</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:8px">入園費即場地清潔費，含公共意外責任險。自備餐飲者每人加收場地及垃圾清運費 40 元；飲食類攤販（餐車）每攤加收 500 元。清運費不折扣。</p>
+      </div>
+
+      <div class="panel wide">
+        <h3>單項體驗活動</h3>
+        <p class="small muted">含體驗材料費，20 人以上團體預約制。</p>
+        <details open>
+          <summary>茶文化體驗（7 項）</summary>
+          <ul class="pricelist">
+            <li><span>採茶體驗</span><span class="p">100 元</span><span class="d">戴斗笠揹茶簍，採一心二葉。</span></li>
+            <li><span>製茶解說</span><span class="p">100 元</span><span class="d">百年製茶廠巡禮，透過製茶機具了解製茶過程。</span></li>
+            <li><span>泡茶講座</span><span class="p">120 元</span><span class="d">老師以文山農場有機茶教大家泡茶。</span></li>
+            <li><span>茶凍 DIY</span><span class="p">100 元</span><span class="d">製作二種口味茶凍，冰涼後食用。</span></li>
+            <li><span>茶包製作</span><span class="p">120 元</span><span class="d">以農場栽種有機茶為原料，親手製作袋茶包。</span></li>
+            <li><span>生態導覽</span><span class="p">100 元</span><span class="d">農場導覽員帶領的歷史文化與生態之旅。</span></li>
+            <li><span>茶香發糕</span><span class="p">120 元</span><span class="d">親自做出茶香及黑糖風味發糕。</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>特色 DIY 教學活動（7 項）</summary>
+          <ul class="pricelist">
+            <li><span>彩繪香菇陀螺</span><span class="p">80 元</span><span class="d">可愛香菇頭，須知寫「小小朋友的最愛」。</span></li>
+            <li><span>植栽園藝手作</span><span class="p">250 元</span><span class="d">可愛植栽 DIY，適合居家或辦公室觀賞。</span></li>
+            <li><span>葉拓創意提袋</span><span class="p">250 元</span><span class="d">採擷葉脈素材，拓印出個人風格提袋。</span></li>
+            <li><span>貓頭鷹筆筒</span><span class="p">150 元</span><span class="d">貓頭鷹為文山農場常見鳥類。</span></li>
+            <li><span>貓頭鷹吊飾</span><span class="p">100 元</span><span class="d">可愛貓頭鷹小吊飾。</span></li>
+            <li><span>台灣藍鵲笛 DIY</span><span class="p">100 元</span><span class="d">藍鵲外觀的笛子。</span></li>
+            <li><span>螢火蟲卡套</span><span class="p">150 元</span><span class="d">螢火蟲造型的不織布卡套，可裝悠遊卡。</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>親子樂活趣（1 項）</summary>
+          <ul class="pricelist">
+            <li><span>拉泡泡</span><span class="p">30 元</span><span class="d">體驗千變萬化的泡泡世界。</span></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="panel wide">
+        <h3>場地與器材租用</h3>
+        <p class="small muted">每時段費用。上午時段 09:00～13:00，下午時段 13:00～17:00。</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>場地</th><th>可容納人數（約）</th><th class="r">費用</th><th>備註</th></tr></thead>
+            <tbody>
+              <tr><td>107／108 農民教室</td><td>40～50 人</td><td class="r">4,000 元</td><td rowspan="3">提供投影機、投影布幕、麥克風（筆記型電腦須自備）</td></tr>
+              <tr><td>201 農民教室</td><td>60～70 人</td><td class="r">5,000 元</td></tr>
+              <tr><td>203 農民教室</td><td>80～100 人</td><td class="r">5,000 元</td></tr>
+              <tr><td>第一／二／三烹飪教室</td><td>200 人</td><td class="r">6,000 元</td><td>不包含烤爐使用</td></tr>
+              <tr><td>大雨棚空間</td><td>－</td><td class="r">6,000 元</td><td></td></tr>
+              <tr><td>小雨棚空間</td><td>－</td><td class="r">4,000 元</td><td></td></tr>
+              <tr><td>烤肉爐位</td><td>最多 10 人</td><td class="r">800 元</td><td>含垃圾清運費（桌、椅、爐／乙組）</td></tr>
+              <tr><td>大營火場</td><td></td><td class="r">8,000 元／次</td><td rowspan="2">含營火材搭建、燃油、火把 1 支；自備營火材無扣抵費用</td></tr>
+              <tr><td>小營火場</td><td>－</td><td class="r">5,000 元／次</td></tr>
+              <tr><td>大草皮</td><td>－</td><td class="r">8,000 元</td><td></td></tr>
+              <tr><td>小草皮</td><td>－</td><td class="r">3,000 元</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px"><b>額外器材：</b>移動式音響或固定式擴大機 1,000 元、投影機 1,500 元（視場地）、摺疊桌 120 元／個、折疊椅 50 元／張、大桶有機熱茶 650 元／桶。</p>
+      </div>
+
+      <div class="panel">
+        <h3>預約與訂金</h3>
+        <ul>
+          <li>預約登記後一週內繳交訂金，逾期未繳，農場有權取消預約。</li>
+          <li>各項活動繳交訂金後才完成預約手續。</li>
+          <li>除不可抗力因素（依照政府公告為主）可延期，其餘不得要求退還訂金。</li>
+          <li>如需延期，最遲在活動前一週告知。</li>
+          <li>訂金以 ATM 轉帳，匯款後聯繫農場告知轉出帳號末 5 碼。帳號見入園須知第 2 頁。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>交通與停車</h3>
+        <ul>
+          <li>人、車分道管制，車輛一律停在大門管制站前停車場（免收費，約可停放轎車 100 部或遊覽車 20 部）。</li>
+          <li>要入園的車輛，每部汽車收 100 元、機車 50 元。</li>
+          <li>捷運新店站 → 新店客運烏來線（849 號，每 20 分鐘一班）→ 車程約 15 分鐘，伸仗板站下車往回走 50 公尺到農場入口。</li>
+        </ul>
+      </div>
+
+      <div class="panel wide">
+        <h3>園區規定</h3>
+        <ul>
+          <li>寵物友善，但非無障礙空間，且多屬山坡地形。行動不便者備有輪椅兩張，免費借用（押金 500 元）。</li>
+          <li>全場室內、雨棚空間禁菸，抽菸請至遠離人群空曠處。</li>
+          <li>烤肉僅限烤肉屋或戶外有烤肉爐的區域。</li>
+          <li>不得在園區內丟擲鞭炮、氣（水）球造成污染，禁止接水使用充氣泳池。</li>
+          <li>夜晚十點後不得使用擴音設備及燈光，並避免大聲喧嘩。</li>
+          <li>非經農場同意，禁止使用自備之卡拉 OK 等音響設備。</li>
+          <li>入園遊客由農場提供公共意外險之投保，其他未盡事宜以農場公告為準。</li>
+        </ul>
+      </div>
+
+      <div class="panel wide">
+        <h3>農場提供的資料</h3>
+        <div class="gallery" data-gallery="wenshan"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 準休閒農場 ================= -->
+<section class="block farm jun" id="jun">
+  <div class="wrap">
+    <div class="banner">
+      <h2>準休閒農場</h2>
+      <p>JUN FARM・16 項活動自由搭配的校外教學</p>
+    </div>
+    <dl class="contact">
+      <div><dt>地址</dt><dd>新北市五股區新五路二段 70 號</dd></div>
+      <div><dt>電話</dt><dd><a href="tel:+886222922466">02-2292-2466</a> 分機 19</dd></div>
+      <div><dt>網站</dt><dd><a href="http://www.wugu-farm.com.tw" target="_blank" rel="noopener">www.wugu-farm.com.tw</a></dd></div>
+    </dl>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>團體活動費用</h3>
+        <ul class="pricelist">
+          <li><span>2 項活動</span><span class="p">290 元／人</span></li>
+          <li><span>3 項活動</span><span class="p">350 元／人</span></li>
+          <li><span>4 項活動</span><span class="p">420 元／人</span></li>
+        </ul>
+        <div class="note">2 歲以下不收費。2 歲以上大人小孩收費都一樣。</div>
+      </div>
+      <div class="panel">
+        <h3>用餐</h3>
+        <ul class="pricelist">
+          <li><span>4 菜 1 湯（1 肉 3 菜）</span><span class="p">80 元／人</span></li>
+          <li><span>5 菜 1 湯（1 肉 4 菜）</span><span class="p">100 元／人</span></li>
+          <li><span>5 菜 1 湯（2 肉 3 菜）</span><span class="p">110 元／人</span></li>
+          <li><span>6 菜 1 湯（2 肉 4 菜）</span><span class="p">130 元／人</span></li>
+          <li><span>7 菜 1 湯（2 肉 5 菜）</span><span class="p">150 元／人</span></li>
+          <li><span>7 菜 1 湯（3 肉 4 菜）</span><span class="p">160 元／人</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>活動流程範例</h3>
+        <p class="small muted">以四項活動為例，每項活動 40 分鐘。如需調整請洽業務人員。</p>
+        <ol class="steps">
+          <li><time>9:30</time><span>集合</span></li>
+          <li><time>10:00–10:40</time><span><b>活動一</b></span></li>
+          <li><time>10:40–10:50</time><span>休息</span></li>
+          <li><time>10:50–11:30</time><span><b>活動二</b></span></li>
+          <li><time>11:30–11:40</time><span>洗洗手，準備用餐</span></li>
+          <li><time>11:40–13:00</time><span>用餐時間</span></li>
+          <li><time>13:00–13:40</time><span><b>活動三</b></span></li>
+          <li><time>13:40–13:50</time><span>休息</span></li>
+          <li><time>13:50–14:30</time><span><b>活動四</b></span></li>
+          <li><time>14:30–15:00</time><span>自由活動時間，準備回家</span></li>
+        </ol>
+      </div>
+
+      <div class="panel wide">
+        <h3>室內主題導覽（4 選 1）</h3>
+        <ul class="acts">
+          <li><div class="name">花朵上的芭蕾舞者（蝴蝶） <span class="chip age-all">適合所有年齡</span></div>
+            <div class="desc">20 分鐘看板解說，20 分鐘至蝴蝶館觀察蝴蝶生態（11 月～4 月為蝴蝶淡季）。認識蝴蝶的生長過程；觀察卵、幼蟲、蛹、成蟲的型態；幼蟲吃哪些食物；蝴蝶怎麼吸食花蜜；怎麼分辨蝴蝶和蛾；蝴蝶有哪些天敵等。</div></li>
+          <li><div class="name">拜訪青蛙王子 <span class="chip age-all">適合所有年齡</span></div>
+            <div class="desc">40 分鐘教室解說，活體觸摸體驗與上手。青蛙的生活史；觀察青蛙的型態（以牛蛙為主）；觀察蟾蜍的型態；青蛙和蟾蜍的分別；用耳朵聽蟾蜍及青蛙的聲音。</div></li>
+          <li><div class="name">蟲蟲大集合（昆蟲） <span class="chip age-all">適合所有年齡</span></div>
+            <div class="desc">40 分鐘教室解說，活體或標本，上手體驗與觀察。哪些特徵可以稱為昆蟲；家裡與野外常見的昆蟲；昆蟲對人類有幫助還是傷害；如果沒有昆蟲世界會怎樣；觀察昆蟲的身體結構；了解不同昆蟲的生活習性等。</div></li>
+          <li><div class="name">偽裝大師（竹節蟲） <span class="chip age-all">適合所有年齡</span></div>
+            <div class="desc">20 分鐘教室看板解說，20 分鐘竹節蟲館體驗區參觀。竹節蟲的一生（不完全變態）；竹節蟲判別（雌尖尾、雄鈍尾）；竹節蟲結構；竹節蟲上手，接觸體驗。</div></li>
+        </ul>
+      </div>
+
+      <div class="panel wide">
+        <h3>戶外生態探索（3 選 1）</h3>
+        <ul class="acts">
+          <li><div class="name">濕地探險 <span class="chip age-up">較適合三年級以上</span></div>
+            <div class="desc">什麼地方可以稱為濕地；濕地裡有哪些植物（挺水、沉水、浮水植物）；認識常見的水生植物；水生植物對環境的貢獻；濕地裡有哪些動物；認識食物鏈；觀察水生植物型態；保護濕地。</div></li>
+          <li><div class="name">植物的故事 <span class="chip age-up">較適合小學以上</span></div>
+            <div class="desc">觀察大樹的枝幹、葉子和根；大樹是保護神（樹葉吸收二氧化碳、釋放氧氣，樹根抓住土地）；如果地球上沒有了大樹會怎樣；觀察園區的大樹：茄冬、樟樹、銀葉板根、落羽杉、九芎、光臘樹等。</div></li>
+          <li><div class="name">好鼻師（香草植物） <span class="chip age-up">較適合小學以上</span></div>
+            <div class="desc">哪些植物會散發芬芳的香味；比較不同香草的味道和感覺；香草植物的葉子怎麼散發出香味；了解園區的香花（依季節而定）。在香草植物館進行。</div></li>
+        </ul>
+      </div>
+
+      <div class="panel wide">
+        <h3>DIY 手作項目（5 選 1）</h3>
+        <p class="small muted">DM 標示適合所有年齡。部分活動使用顏料，建議穿著不怕髒的衣物參加。</p>
+        <ul class="acts">
+          <li><div class="name">彩繪甲蟲撲滿 <span class="chip age-all">適合所有年齡</span></div><div class="desc">使用珠光顏料，沾到衣服會洗不掉。</div></li>
+          <li><div class="name">彩繪青蛙風鈴 <span class="chip age-all">適合所有年齡</span></div><div class="desc">使用珠光顏料，沾到衣服會洗不掉。</div></li>
+          <li><div class="name">彩繪風箏 <span class="chip age-all">適合所有年齡</span></div><div class="desc">使用蠟筆。</div></li>
+          <li><div class="name">香草盆栽 <span class="chip age-all">適合所有年齡</span></div><div class="desc">植物移植，3 吋移植 5 吋盆。二年級以下，大人至少佔全體人數四分之一。</div></li>
+          <li><div class="name">環保拓印袋 <span class="chip age-all">適合所有年齡</span></div><div class="desc">使用繪布顏料，沾到衣服洗不掉。一年級以下，大人至少佔全體人數四分之一。</div></li>
+        </ul>
+      </div>
+
+      <div class="panel wide">
+        <h3>草原活動（4 選 1）</h3>
+        <ul class="acts">
+          <li><div class="name">泡泡王國 <span class="chip age-all">適合所有年齡</span></div><div class="desc">不容易破的特製泡泡水、特製大型泡泡棒與小泡泡棒。親子同樂，DM 寫是最受歡迎的活動。</div></li>
+          <li><div class="name">氣球傘 <span class="chip age-all">適合二年級以下</span></div><div class="desc">團隊合作遊戲，培養默契與協調力。孩童 20 人以上；低於 20 人要有大人上場。</div></li>
+          <li><div class="name">九宮格 <span class="chip age-up">適合小學以上</span></div><div class="desc">團隊策略遊戲，動動腦、動動手。</div></li>
+          <li><div class="name">水火箭（科學遊戲） <span class="chip age-up">小學四年級以上才可選擇</span></div><div class="desc">利用水與空氣的力量發射火箭，科學原理體驗。</div></li>
+        </ul>
+        <div class="note">
+          <b>貼心提醒：</b>請穿著輕便服裝與運動鞋；建議攜帶更換衣物、毛巾與防曬用品；活動內容可依年齡與人數調整，歡迎提前討論。
+        </div>
+      </div>
+
+      <div class="panel wide">
+        <h3>資料裡沒有寫到的項目</h3>
+        <p>停車、大眾運輸、雨天安排、成團人數、訂金與取消規定、保險、帶領人員與分組、能否自備餐、DM 有效期限。</p>
+      </div>
+
+      <div class="panel wide">
+        <h3>農場提供的資料</h3>
+        <div class="gallery" data-gallery="jun"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 千郁休閒農場 ================= -->
+<section class="block farm qy" id="qianyu">
+  <div class="wrap">
+    <div class="banner">
+      <h2>千郁休閒農場</h2>
+      <p>桃園蘆竹・花卉飄香的生態綠茵莊園</p>
+    </div>
+    <dl class="contact">
+      <div><dt>地址</dt><dd>桃園市蘆竹區八德二路 288 號（林口交流道車程五分鐘）</dd></div>
+      <div><dt>電話</dt><dd><a href="tel:+88633246688">(03) 324-6688</a></dd></div>
+      <div><dt>LINE ID</dt><dd>033246688</dd></div>
+      <div><dt>FB 粉專</dt><dd>搜尋「千郁休閒農場」</dd></div>
+    </dl>
+
+    <div class="panels">
+      <div class="panel wide">
+        <h3>方案與費用（農場回覆摘要）</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>方案</th><th>內容／費用</th><th class="r">150 人估算</th></tr></thead>
+            <tbody>
+              <tr><td><b>方案 A</b>｜幼兒園親子遊程</td><td>890 元／人；含米食文化、DIY、戶外體驗及午餐等（DM 標示 30 人以上成團）</td><td class="r">約 133,500 元</td></tr>
+              <tr><td><b>方案 B</b>｜含午餐</td><td>380 元／人；農場供餐</td><td class="r">約 57,000 元</td></tr>
+              <tr><td><b>方案 B</b>｜自備午餐</td><td>340 元／人；380 元優惠價折抵 40 元</td><td class="r">約 51,000 元</td></tr>
+              <tr><td><b>方案 B</b>｜半日</td><td>300 元／人；不含午餐</td><td class="r">約 45,000 元</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">方案 B 大人、孩童同價。以上為 150 人估算，實際費用依最終人數及正式報價為準；DM 註明報價未包含車資、保險及稅金，各方案適用情形待確認。</div>
+      </div>
+
+      <div class="panel">
+        <h3>方案 B 一日遊流程</h3>
+        <ol class="steps">
+          <li><time>10:00–10:40</time><span>集合、相見歡</span></li>
+          <li><time>10:40–11:20</time><span>DIY 五選一</span></li>
+          <li><time>11:20–12:00</time><span>迷你高爾夫、遊戲或生態探索</span></li>
+          <li><time>12:00–13:40</time><span>午餐</span></li>
+          <li><time>13:40–14:00</time><span>丟沙包、彩繪拍照、親近兔子及土雞</span></li>
+          <li><time>14:00–14:30</time><span>彩色遊龍道、團體合照、賦歸</span></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>方案 A 流程（890 元 DM）</h3>
+        <ol class="steps">
+          <li><time>09:30–09:50</time><span>千郁相見歡（集合報到）</span></li>
+          <li><time>09:50–10:30</time><span>米食文化體驗：搗麻糬，或可換成磨擂茶</span></li>
+          <li><time>10:30–11:20</time><span>農場 DIY 五選一</span></li>
+          <li><time>11:20–12:00</time><span>迷你高爾夫球遊戲或玩水槍遊戲、果樹區環境生態尋寶探索、百年檜木老屋歷史建築巡禮</span></li>
+          <li><time>12:00–13:20</time><span>美食饗宴：合菜或烤肉，任選一種</span></li>
+          <li><time>13:20–14:00</time><span>丟沙包遊戲（或彩色遊龍逍遙趣）、彩繪圍牆拍照、親近小兔子和土雞</span></li>
+          <li><time>14:00～</time><span>團體大合照，平安賦歸</span></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>DIY 選項</h3>
+        <ul>
+          <li><b>A　香草園藝家：</b>認識香草、多肉植物及製作香草盆栽</li>
+          <li><b>B　多肉園藝家：</b>認識香草、多肉植物及製作多肉盆栽</li>
+          <li><b>C　防疫新生活：</b>彩虹手工皂及開運招財貓造型包製作</li>
+          <li><b>D　動動手湯圓搓搓樂</b>及開運招財貓造型包製作</li>
+          <li><b>E　大自然的美術課：</b>植物敲拓染 DIY 製作</li>
+        </ul>
+        <p class="small muted" style="margin-top:8px">以上是 890 元 DM 的五選一。480 元戶外教學 DM 是四選一，沒有湯圓搓搓樂。</p>
+      </div>
+
+      <div class="panel wide">
+        <h3>方案 A 午餐（任選一種）</h3>
+        <h4>A 方案：精緻合菜（10～12 人一桌）</h4>
+        <p>郁香可口嫩烤雞、幸福紅蝦彩時蔬、富貴吉祥佛跳牆、香酥炸物蝦卷盤、海陸黃金船鍋物、生機季節田園蔬、清蒸蔥花鮮鱸魚、黃金櫻蝦米糕飯、寶島四季水果盤。</p>
+        <p>加碼贈送飲料自助吧：美式咖啡、卡布奇諾、義式咖啡、拿鐵、烏龍茶、水果茶、牛奶（巧克力）霜淇淋等（店家保有適時調整之權力）。</p>
+        <h4>B 方案：烤肉（10 人一組）</h4>
+        <p>極品鮮 Q 九孔鮑、特級紅袍大白蝦、老饕極品雪花牛、本地黑豬釀香腸、郁香軟酥嫩烤雞、本地黑豬霜降肉、香格里拉烤培根、香草薄鹽烤鯖魚、岩燒醬香里肌肉、北海風味鱈魚丸、椒鹽燒烤杏鮑菇、薄切白玉百頁片、四季鮮時蔬、碧綠田園蔬、天婦羅甜不辣、QQ 韓式白年糕、小巧香酥小肉丸、五香方豆乾、涼拌翠毛豆、方形白吐司、紅茶、佐料烤肉醬配套、烤肉用具（因應食材供應，店家保有適時調整之權力）。</p>
+      </div>
+
+      <div class="panel wide">
+        <h3>另一張 DM：戶外教學行程　團體價 480 元／人</h3>
+        <p class="small muted">資料夾裡還有這張 DM。摘要的方案表沒有列 480 元這個價格。</p>
+        <ol class="steps" style="margin-top:8px">
+          <li><time>09:30–09:50</time><span>千郁相見歡：集合，領隊帶隊至休息區</span></li>
+          <li><time>09:50–10:30</time><span>米食文化體驗：搗麻糬，或可換成磨擂茶</span></li>
+          <li><time>10:30–11:10</time><span>農場 DIY 四選一（香草盆栽、多肉盆栽、彩虹手工皂及招財貓造型包、植物敲拓染）</span></li>
+          <li><time>11:10–11:50</time><span>迷你高爾夫球遊戲或玩水槍遊戲、果樹區環境生態尋寶探索、百年檜木老屋歷史建築巡禮</span></li>
+          <li><time>11:50–12:50</time><span>農場美味午餐：肉羹丸子蔬菜湯、醬香滷肉飯、滷蛋、五香豆乾、季節田園蔬。響應環保，請自備環保餐具。</span></li>
+          <li><time>12:50–13:30</time><span>丟沙包遊戲、彩繪圍牆拍照、親近小兔子和土雞</span></li>
+          <li><time>13:30–14:10</time><span>綠草地團康遊戲</span></li>
+          <li><time>14:10～</time><span>團體大合照，平安賦歸</span></li>
+        </ol>
+        <div class="note">兩張 DM 共同註明：本優惠行程 30 人以上成團，報價價格未含車資、保險及稅金。午餐菜色如遇缺貨或其他不可抗力因素，將適度調整為同級菜色。圖片僅供參考，行程可依需求調整。</div>
+      </div>
+
+      <div class="panel wide">
+        <h3>農場補充確認事項（LINE 回覆摘要）</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>項目</th><th>農場回覆摘要</th></tr></thead>
+            <tbody>
+              <tr><td>日期</td><td class="num">2027 年 3/6、3/13、3/27、4/17（週六），農場回覆當時皆尚可預約。</td></tr>
+              <tr><td>接待能力</td><td>農場表示單日可接待親子約 300～400 人。</td></tr>
+              <tr><td>停車</td><td>免費停車場可停 50 輛以上；周邊白線可停，整體至少 100 多輛。團體停車位能否預留未確認。</td></tr>
+              <tr><td>分組帶領</td><td>DIY 及戶外體驗可協助分組，工作人員全程帶領；實際分組數及每組人數未提供。</td></tr>
+              <tr><td>雨天備案</td><td>約 150 人可安排室內活動；農場表示室內場地沒有問題，並有雨天備案。替代活動流程及是否另收費待確認。</td></tr>
+              <tr><td>訂金及尾款</td><td>預約訂金 3,000 元；活動當日下午 1 點前以現金或轉帳結清尾款。</td></tr>
+              <tr><td>延期規定</td><td>校外教學除颱風或不可抗力（如地震）外，其他天候不佳原則上不延期；以室內雨備為主。</td></tr>
+              <tr><td>老師／工作人員</td><td>農場回覆「15:1 優惠免費」；免費名額計算及適用對象待確認。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>仍待確認 <span class="chip todo">6 項</span></h3>
+        <ol>
+          <li>一般取消時的費用及訂金退還方式。</li>
+          <li>最晚確認人數日期、臨時減少人數是否退費。</li>
+          <li>15:1 免費名額的計算方式及適用對象。</li>
+          <li>是否可預留團體停車區。</li>
+          <li>雨天替代活動的實際流程、分流方式及是否另收費。</li>
+          <li>正式報價單、保險及稅金等費用明細。</li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>DM 上的農場介紹</h3>
+        <ul>
+          <li>食農教育＋環境生態＋文化體驗＋體能運動＋美感教育</li>
+          <li>獲農業部年度遊程優等獎，配合 108 課綱設計</li>
+          <li>獲衛生局餐飲衛生優等獎章</li>
+          <li>場所已投保公共意外責任險，食品業者投保產品責任保險</li>
+          <li>環境部及桃園市政府核定之環保餐廳及環保標章旅店</li>
+        </ul>
+        <p class="small muted" style="margin-top:8px">以上為農場 DM 的自述。</p>
+      </div>
+
+      <div class="panel wide">
+        <h3>DM 與摘要</h3>
+        <div class="gallery" data-gallery="qianyu-doc"></div>
+      </div>
+      <div class="panel wide">
+        <h3>場地照片</h3>
+        <div class="gallery" data-gallery="qianyu-venue"></div>
+      </div>
+      <div class="panel wide">
+        <h3>活動與餐點照片</h3>
+        <div class="gallery" data-gallery="qianyu-act"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="sources">
+  <div class="wrap">
+    <h2>資料來源</h2>
+    <div class="cols">
+      <div>
+        <h4>文山農場</h4>
+        <ul>
+          <li>《2026 文山農場入園須知、服務項目與收費標準》PDF（有效期限 2026.12.31）</li>
+          <li>「團體套裝行程 全面 450 元／人」DM</li>
+        </ul>
+      </div>
+      <div>
+        <h4>準休閒農場</h4>
+        <ul>
+          <li>團體活動費用 DM</li>
+          <li>校外教學流程範例與活動介紹 DM</li>
+          <li>室內主題導覽、戶外生態探索、DIY 手作項目、草原活動 DM 各一張</li>
+        </ul>
+      </div>
+      <div>
+        <h4>千郁休閒農場</h4>
+        <ul>
+          <li>「千郁休閒農場｜幼兒園親子郊遊簡略版」摘要（依農場遊程 DM 及雙方 LINE 詢問／回覆整理）</li>
+          <li>幼兒園親子遊程 890 元 DM、戶外教學行程 480 元 DM</li>
+          <li>農場提供的場地與活動照片 21 張</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:16px">本頁內容全部來自上列檔案，沒有加入網路上的其他資料。標示「資料未載明」的項目，是這些檔案裡沒有寫到的。整理日期：2026 年 12 月 11 日。</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="放大檢視">
+  <div class="lb-inner">
+    <div class="lb-bar">
+      <div class="lb-cap" id="lb-cap"></div>
+      <button type="button" id="lb-close">關閉</button>
+    </div>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+    <div class="lb-foot">
+      <button type="button" id="lb-prev">上一張</button>
+      <span class="lb-count num" id="lb-count"></span>
+      <button type="button" id="lb-next">下一張</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // [檔名, 說明, 是否為文件(直式 DM)]
+  var G = {
+    "wenshan": [
+      ["wenshan-dm","團體套裝行程 DM",1],
+      ["wenshan-notice-1","入園須知 第 1 頁",1],
+      ["wenshan-notice-2","入園須知 第 2 頁",1]
+    ],
+    "jun": [
+      ["jun-fee","團體活動費用",1],
+      ["jun-flow","流程範例與活動總表",1],
+      ["jun-indoor","室內主題導覽",1],
+      ["jun-outdoor","戶外生態探索",1],
+      ["jun-diy","DIY 手作項目",1],
+      ["jun-field","草原活動",1]
+    ],
+    "qianyu-doc": [
+      ["qianyu-summary","親子郊遊簡略版摘要",1],
+      ["qianyu-dm890","幼兒園親子遊程 890 元 DM",1],
+      ["qianyu-dm480","戶外教學行程 480 元 DM",1]
+    ],
+    "qianyu-venue": [
+      ["qianyu-parking","停車場與草地",0],
+      ["qianyu-trees","大樹下的草地與停車場指標",0],
+      ["qianyu-lawn","草地與九重葛",0],
+      ["qianyu-field","綠草地與彩繪圍牆",0],
+      ["qianyu-pavilion","有遮棚的 DIY 區與人工草皮",0],
+      ["qianyu-hall","室內用餐區",0],
+      ["qianyu-indoor","室內空間",0],
+      ["qianyu-venue-collage","場地（農場拼圖）",0],
+      ["qianyu-animals-collage","動植物（農場拼圖）",0]
+    ],
+    "qianyu-act": [
+      ["qianyu-games-collage","遊戲（農場拼圖）",0],
+      ["qianyu-diy-collage","DIY 活動（農場拼圖）",0],
+      ["qianyu-food-collage","餐點（農場拼圖）",0],
+      ["qianyu-barrel-1","人工草皮上的滾桶遊戲",0],
+      ["qianyu-barrel-2","草地滾桶遊戲",0],
+      ["qianyu-barrel-3","草地滾桶遊戲",0],
+      ["qianyu-sandbag","丟沙包遊戲",0],
+      ["qianyu-dragon-1","彩色遊龍逍遙趣",0],
+      ["qianyu-dragon-2","彩色遊龍逍遙趣",0],
+      ["qianyu-dragon-3","彩色遊龍逍遙趣（親子）",0],
+      ["qianyu-soap","彩虹手工皂",0],
+      ["qianyu-soap-diy","手工皂 DIY",0]
+    ]
+  };
+  var lb = document.getElementById("lb"), img = document.getElementById("lb-img"),
+      cap = document.getElementById("lb-cap"), count = document.getElementById("lb-count"),
+      stage = document.getElementById("lb-stage");
+  var cur = null, idx = 0;
+
+  function show(){
+    var it = G[cur][idx];
+    img.src = "assets/" + it[0] + ".jpg";
+    img.alt = it[1];
+    cap.textContent = it[1];
+    count.textContent = (idx + 1) + " / " + G[cur].length;
+    stage.classList.toggle("fit", !it[2]);   // 照片縮到一個畫面；DM 以寬度為準可上下捲動
+    stage.scrollTop = 0;
+  }
+  function open(g, i){
+    cur = g; idx = i; show();
+    if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+  }
+  function step(d){ idx = (idx + d + G[cur].length) % G[cur].length; show(); }
+
+  document.querySelectorAll(".gallery").forEach(function(el){
+    var g = el.getAttribute("data-gallery");
+    G[g].forEach(function(it, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "shot" + (it[2] ? " doc" : "");
+      var im = document.createElement("img");
+      im.src = "assets/thumbs/" + it[0] + ".jpg";
+      im.alt = it[1];
+      var s = document.createElement("span");
+      s.textContent = it[1];
+      b.appendChild(im); b.appendChild(s);
+      b.addEventListener("click", function(){ open(g, i); });
+      el.appendChild(b);
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
+  document.getElementById("lb-prev").addEventListener("click", function(){ step(-1); });
+  document.getElementById("lb-next").addEventListener("click", function(){ step(1); });
+  lb.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+})();
+</script>
+</body>
+</html>
